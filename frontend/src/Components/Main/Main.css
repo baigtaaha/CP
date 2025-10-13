@@ -1,0 +1,87 @@
+.main {
+  padding: 2rem;
+  color: white;
+  text-align: center;
+}
+
+.main-heading {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: white;
+  text-align: center;
+}
+.main-heading p{
+    color: #9ea3ae;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.main-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.main-details p{
+    color: #9ea3ae;
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+.main-details-image-container{
+    width: 80px;
+    height: 80px;
+    background-color: #2563EB;
+    border-radius: 50%;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.main-details-image-container img{
+    width: 50%;
+    height: 50%;
+    object-fit: contain;
+}
+
+.main-details-courses{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    gap: 0.5rem;
+    border-radius: 10px;
+    background-color: #222936;
+}
+.main-details-courses h5{
+    font-size: 1.5rem;
+}
+
+
+.main-details-roadmaps{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: #222936;
+}
+.main-details-roadmaps h5{
+    font-size: 1.5rem;
+}
+
+.main-details-projects{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: #222936;
+}
+.main-details-projects h5{
+    font-size: 1.5rem;
+}

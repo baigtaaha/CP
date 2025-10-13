@@ -1,0 +1,68 @@
+.navbar{
+    background-color: #111827;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    color: #7c7e88;
+    padding: 7px;
+    border: black;
+    box-shadow: 0px 5px 10px black;
+}
+.navbar a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar-heading{
+    font-size: 14px;
+    font-weight: 700;
+    color: #5561cc;
+    margin-left: 20px;
+}
+
+.navbar-links ul{
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.navbar-user{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-user a[href="/login"] button:first-child{
+    background:none;
+    border: none;
+    outline: none;
+    color: #7c7e88;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.navbar-user a[href="/login"] button:first-child:hover{
+    background-color: #1f2937;
+}
+
+.navbar-user a[href="/register"] button{
+    background-color: #5865d6;
+    border: none;
+    outline: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 16px;
+    width: 100px;
+    cursor: pointer;
+    transition-duration: 0.4s;
+}
+.navbar-user a[href="/register"] button:hover{
+    background-color: #4752c4;
+}
