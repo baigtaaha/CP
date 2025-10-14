@@ -33,16 +33,17 @@
   width: 100%;
   margin: 1rem;
 }
-h5{
-    color: white;
-    font-weight: 600;
-    font-size: 18px;
-    margin-bottom: 1rem;
+h5 {
+  color: white;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 1rem;
+  margin-left: 5px;
 }
-.form-step-image img{
-    width: 350px;
-    height: 250px;
-    border-radius: 10px;
+.form-step-image img {
+  width: 350px;
+  height: 250px;
+  border-radius: 10px;
 }
 .form-step-details h3 {
   color: white;
@@ -53,22 +54,302 @@ h5{
   line-height: 1.5rem;
 }
 
-.form-step-inputs{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
+/* Styling for the main content container in Step 1 */
+.form-step1-inputs-details {
+  margin-top: 20px;
+  padding: 20px;
 }
 
-.form-step-inputs-details form{
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 300px;
+/* Container for all radio buttons */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Space between the radio cards */
 }
 
-.form-step-inputs label{
-    color: white;
-    font-weight: 600;
+/* Individual card styling (the Employed/Unemployed/Student boxes) */
+.custom-radio-card {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background-color: #1a1a1a; /* Dark background */
+  border: 1px solid #333; /* Default border */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.custom-radio-card:hover {
+  border-color: #555;
+  background-color: #252525;
+}
+
+/* Selected state (Blue highlight border) */
+.custom-radio-card.selected {
+  border-color: #007bff; /* Primary blue color */
+  background-color: #252525;
+}
+
+/* Hide the actual browser radio button */
+.hidden-radio {
+  /* Standard method to hide an element while keeping it accessible */
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Custom indicator (the radio circle) */
+.radio-indicator {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #aaa; /* Gray outline */
+  border-radius: 50%;
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevents it from shrinking */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Inner dot when selected */
+.radio-indicator::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Change indicator when the parent card is selected */
+.custom-radio-card.selected .radio-indicator {
+  border-color: #007bff; /* Blue outline */
+}
+
+.custom-radio-card.selected .radio-indicator::after {
+  background-color: #007bff; /* Blue fill for the inner dot */
+}
+
+/* Style the label text */
+.custom-radio-card label {
+  color: #f8f9fa; /* Light text color */
+  cursor: pointer; /* Keep the cursor to show it's clickable */
+  font-size: 1rem;
+  font-weight: 500;
+  user-select: none; /* Prevents text selection on click */
+}
+
+.form-step-target select {
+  width: 25%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  background-color: #1a1a1a;
+  color: white;
+  margin-left: 20px;
+}
+
+.form-step-experience {
+  margin-top: 20px;
+}
+
+.experience-heading {
+  margin-bottom: 10px;
+  color: #f8f9fa;
+}
+
+.form-step-experience-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.form-step-experience-slider label {
+  font-size: 1rem;
+  color: #f8f9fa;
+  width: 60px; /* Give the label fixed space */
+  flex-shrink: 0;
+}
+
+.experience-value {
+  color: #f8f9fa;
+  font-weight: bold;
+  width: 25px; /* Fixed space for the number */
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* --- Range Slider Styling --- */
+
+.form-step-experience-slider input[type="range"] {
+  width: 100%;
+  height: var(--track-height);
+  background: transparent; /* Makes track styling visible */
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Chrome / Safari Track Styling */
+.form-step-experience-slider
+  input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: var(--track-height);
+  border-radius: 4px;
+
+  /* Create the custom two-tone background using linear-gradient */
+  background: linear-gradient(
+    to right,
+    var(--filled-color) 0%,
+    var(--filled-color) var(--track-fill-percent, 25%),
+    /* Use the dynamic variable */ var(--unfilled-color)
+      var(--track-fill-percent, 25%),
+    var(--unfilled-color) 100%
+  );
+}
+
+/* Chrome / Safari Thumb Styling */
+.form-step-experience-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: var(--thumb-size);
+  width: var(--thumb-size);
+  border-radius: 50%;
+  background: var(--thumb-color);
+  border: none;
+  margin-top: calc(
+    (var(--track-height) - var(--thumb-size)) / 2
+  ); /* Center the thumb */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Firefox Track Styling */
+.form-step-experience-slider input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: var(--track-height);
+  border-radius: 4px;
+  background: var(--unfilled-color);
+}
+
+/* Firefox Fill (Requires separate styling/pseudo-element for the filled part) */
+/* The simplest approach for Firefox is often to use a library or stick to the gradient trick */
+/* For a cross-browser solution without complex library, the gradient on the track is the easiest way. */
+/* For a true Firefox implementation, you'd style ::-moz-range-progress and ::-moz-range-track */
+
+.form-step-experience-slider input[type="range"]::-moz-range-thumb {
+  height: var(--thumb-size);
+  width: var(--thumb-size);
+  border-radius: 50%;
+  background: var(--thumb-color);
+  border: none;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.form-step1-inputs button {
+  margin: 0 auto;
+  margin-bottom: 10px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+}
+.form-step1-inputs button:hover {
+  background-color: #0056b3;
+}
+
+/* Step 2 */
+.form-step2-inputs {
+  margin-top: 20px;
+  padding: 20px;
+}
+.form-step2-inputs button {
+  margin: 0 auto;
+  margin-bottom: 10px;
+  padding: 10px 20px;
+  background: none;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.active-tab {
+  font-weight: bold;
+  text-decoration: underline;
+  color: white;
+}
+
+.form-step2-experience-textarea-container {
+  margin-top: 20px;
+  padding: 25px;
+  margin-right: 10px;
+}
+
+.form-step2-experience-textarea-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: white;
+}
+
+.form-step2-experience-textarea-container textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  font-size: 14px;
+}
+
+/* Technical Skills */
+.form-step2-experience-textarea-container textarea:nth-of-type(1) {
+  background-color: #f0f8ff;
+  border-left: 4px solid #007acc;
+}
+
+/* Soft Skills */
+.form-step2-experience-textarea-container textarea:nth-of-type(2) {
+  background-color: #fff8dc;
+  border-left: 4px solid #daa520;
+}
+
+/* Work/Project History */
+.form-step2-experience-textarea-container textarea:nth-of-type(3) {
+  background-color: #f5f5f5;
+  border-left: 4px solid #696969;
+}
+
+.form-container button {
+  margin: 0 auto;
+  margin-bottom: 10px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+}
+.form-container button:hover {
+  background-color: #0056b3;
+}
+
+/* Step 3 */
+.form-step3-review-details {
+  margin-top: 20px;
+  padding: 20px;
+  color: white;
 }

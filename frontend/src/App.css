@@ -2,3 +2,43 @@
     background-color: #111827;
     height: max-content;
 }
+
+/* In your Auth.css or global.css */
+
+.form-transition-group {
+    position: relative; /* Allows positioning of entering/exiting steps */
+}
+
+.step-content {
+    /* Ensures content doesn't jump, and transition works */
+    width: 100%;
+    /* Position absolute ensures the steps can overlap during transition */
+    /* If you don't want overlap, skip position absolute */
+    /* position: absolute; */ 
+}
+
+/* FADE Transition Classes */
+.fade-enter {
+    opacity: 0;
+    transform: translateX(100px); /* Optional: Slide in from right */
+}
+
+.fade-enter-active {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 300ms, transform 300ms;
+}
+
+.fade-exit {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.fade-exit-active {
+    opacity: 0;
+    transform: translateX(-100px); /* Optional: Slide out to left */
+    transition: opacity 300ms, transform 300ms;
+    /* Optional: Set position absolute on exit to prevent content reflow */
+    /* position: absolute; */
+    top: 0;
+}

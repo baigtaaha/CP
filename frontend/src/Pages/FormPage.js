@@ -1,6 +1,6 @@
 import React from "react";
 import "./CSS/FormPage.css";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import step1Image from "../Components/Assests/step1.png";
 
@@ -10,24 +10,48 @@ const FormPage = () => {
   const [currentStepName, setcurrentStepName] = useState("Context & Goal");
 
   // state for radio button
-  const [selectedValue, setSelectedValue] = useState("");
-  
+  const [currentStatus, setCurrentStatus] = useState("");
+
+  const [experience, setExperience] = useState("manual");
+
+
+
   // handle step change from 1 to 2
   const handleStepChangeTo2 = () => {
     setcurrentStep(2);
     setcurrentStepName("Provide your Experience");
-  }
+  };
 
   // handle step change from 2 to 3
   const handleStepChangeTo3 = () => {
     setcurrentStep(3);
     setcurrentStepName("Review & Submit");
-  }
+  };
 
+
+// experience slider component
+    // 1. State to manage the slider's current value (defaulting to 5)
+    const [yearsOfExperience, setYearsOfExperience] = useState(5);
+    const minRange = 0;
+    const maxRange = 20;
+
+    // Calculate the percentage fill for the slider track style
+    const percentage = ((yearsOfExperience - minRange) / (maxRange - minRange)) * 100;
+
+    // Handler to update the state when the slider is moved
+    const handleSliderChange = (event) => {
+      setYearsOfExperience(event.target.value);
+    };
+  const nodeRef = useRef(null);
   return (
     <div className="form-page">
-      <TransitionGroup>
-        <CSSTransition key={currentStep} timeout={300} classNames="fade">
+      <TransitionGroup className="form-transition-group">
+        <CSSTransition
+          key={currentStep}
+          timeout={300}
+          classNames="fade"
+          nodeRef={nodeRef}
+        >
           <div className="form-container">
             {/* PROGRESS BAR */}
             <div className="form-progress-bar-container">
@@ -57,145 +81,207 @@ const FormPage = () => {
                     </p>
                   </div>
                 </div>
-                <div className="form-step-inputs">
+                <div className="form-step1-inputs">
                   <h5>Current Status</h5>
-                  <div className="form-step-inputs-details">
-                    <form action="submit">
-                      <input
-                        type="radio"
-                        id="option1"
-                        value="option1"
-                        checked={selectedValue === "option1"}
-                      />
-                      <label htmlFor="option1">Student</label>
-                      <input
-                        type="radio"
-                        id="option1"
-                        value="option1"
-                        checked={selectedValue === "option1"}
-                      />
-                      <label htmlFor="option1">Employed</label>
-                      <input
-                        type="radio"
-                        id="option1"
-                        value="option1"
-                        checked={selectedValue === "option1"}
-                      />
-                      <label htmlFor="option1">Unemployed</label>
-                    </form>
+                  <div className="form-step1-inputs-details">
+                    <div className="radio-group">
+                      {["Employed", "Unemployed", "Student"].map((status) => (
+                        <div
+                          key={status}
+                          className={`custom-radio-card ${
+                            currentStatus === status ? "selected" : ""
+                          }`}
+                          onClick={() => setCurrentStatus(status)}
+                        >
+                          {/* Visually hidden radio input */}
+                          <input
+                            type="radio"
+                            id={`status-${status.toLowerCase()}`}
+                            name="currentStatusGroup"
+                            value={status}
+                            checked={currentStatus === status}
+                            onChange={() => setCurrentStatus(status)} // Redundant but good practice
+                            className="hidden-radio"
+                          />
+
+                          {/* Custom radio circle/indicator */}
+                          <span className="radio-indicator"></span>
+
+                          {/* The display text */}
+                          <label htmlFor={`status-${status.toLowerCase()}`}>
+                            {status}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                <div className="form-step-target">
-                  <h3>Target Group</h3>
-                  <select name="target" id="">
-                    <option value="default" disabled selected>
-                      Select your target path
-                    </option>
-                    <option value="fullStackDeveloper">
-                      Full Stack Developer
-                    </option>
-                    <option value="dataScientist">Data Scientiest</option>
-                    <option value="frontEndDeveloper">
-                      Frontend Developer
-                    </option>
-                    <option value="backEndDeveloper">Backend Developer</option>
-                    <option value="mobileAppDeveloper">
-                      Mobile App Developer
-                    </option>
-                    <option value="gameDeveloper">Game Developer</option>
-                    <option value="devOps">
-                      DevOps / Site Reliability Engineering
-                    </option>
-                    <option value="cloudEngineer">Cloud Engineer</option>
-                    <option value="ux/uiDesigner">UX/UI Designer</option>
-                    <option value="productManager">Product Manager</option>
-                    <option value="softwareTesting">Software Testing</option>
-                  </select>
-                </div>
+                  <div className="form-step-target">
+                    <h5>Target Group</h5>
+                    <select name="target" id="">
+                      <option value="default" disabled selected>
+                        Select your target path
+                      </option>
+                      <option value="fullStackDeveloper">
+                        Full Stack Developer
+                      </option>
+                      <option value="dataScientist">Data Scientiest</option>
+                      <option value="frontEndDeveloper">
+                        Frontend Developer
+                      </option>
+                      <option value="backEndDeveloper">
+                        Backend Developer
+                      </option>
+                      <option value="mobileAppDeveloper">
+                        Mobile App Developer
+                      </option>
+                      <option value="gameDeveloper">Game Developer</option>
+                      <option value="devOps">
+                        DevOps / Site Reliability Engineering
+                      </option>
+                      <option value="cloudEngineer">Cloud Engineer</option>
+                      <option value="ux/uiDesigner">UX/UI Designer</option>
+                      <option value="productManager">Product Manager</option>
+                      <option value="softwareTesting">Software Testing</option>
+                    </select>
+                  </div>
 
-                <div className="form-step-experience">
-                  <label>Years of Experience</label>
-                  <input type="range" min="0" max="20" step="1" />
+                  <div className="form-step-experience">
+                    <h5>Years of Experience</h5>
+                    <div className="form-step-experience-slider">
+                      {/* 2. Label and the input wrapper */}
+                      <label htmlFor="experience-range">Years</label>
+
+                      <input
+                        type="range"
+                        id="experience-range"
+                        min={minRange}
+                        max={maxRange}
+                        step="1"
+                        value={yearsOfExperience} // Controlled value
+                        onChange={handleSliderChange} // Update handler
+                        // 3. Inline style for the track fill (crucial for the visual effect)
+                        style={{ "--track-fill-percent": `${percentage}%` }}
+                      />
+
+                      {/* 4. Dynamic text display */}
+                      <p className="experience-value">{yearsOfExperience}</p>
+                    </div>
+                  </div>
+                  <button onClick={handleStepChangeTo2}>Continue</button>
                 </div>
-                <button onClick={handleStepChangeTo2}>Continue</button>
               </div>
             )}
 
-            {/* STEP 2: CONTEXT & GOAL */}
+            {/* STEP 2: Provide your experience */}
             {currentStep === 2 && (
               <div className="form-container">
                 <div className="form-step-container">
                   <div className="form-step-image">{/* IMage left */}</div>
                   <div className="form-step-details">
-                    <h3>Context & Goals</h3>
+                    <h3>Provide your Experience</h3>
                     <p>
-                      Tell us about your current situation and what you're
-                      hoping to achieve. This helps us tailor your career
-                      roadmap.
+                      Choose how you'd like to provide your experience. You can
+                      upload your resume or manually input your experience.
                     </p>
                   </div>
                 </div>
-                <div className="form-step-inputs">
-                  <h5>Current Status</h5>
-                  <form action="submit">
-                    <input
-                      type="radio"
-                      id="option1"
-                      value="option1"
-                      checked={selectedValue === "option1"}
-                    />
-                    <label htmlFor="option1">Student</label>
-                    <input
-                      type="radio"
-                      id="option1"
-                      value="option1"
-                      checked={selectedValue === "option1"}
-                    />
-                    <label htmlFor="option1">Employed</label>
-                    <input
-                      type="radio"
-                      id="option1"
-                      value="option1"
-                      checked={selectedValue === "option1"}
-                    />
-                    <label htmlFor="option1">Unemployed</label>
-                  </form>
+                <div className="form-step2-inputs">
+                  <button
+                    onClick={() => setExperience("upload")}
+                    className={experience === "upload" ? "active-tab" : ""}
+                  >
+                    Upload Resume (PDF)
+                  </button>
+                  <button
+                    onClick={() => setExperience("manual")}
+                    className={experience === "manual" ? "active-tab" : ""}
+                  >
+                    Manual Text Input
+                  </button>
                 </div>
 
-                <div className="form-step-target">
-                  <h3>Target Group</h3>
-                  <select name="target" id="">
-                    <option value="default" disabled selected>
-                      Select your target path
-                    </option>
-                    <option value="fullStackDeveloper">
-                      Full Stack Developer
-                    </option>
-                    <option value="dataScientist">Data Scientiest</option>
-                    <option value="frontEndDeveloper">
-                      Frontend Developer
-                    </option>
-                    <option value="backEndDeveloper">Backend Developer</option>
-                    <option value="mobileAppDeveloper">
-                      Mobile App Developer
-                    </option>
-                    <option value="gameDeveloper">Game Developer</option>
-                    <option value="devOps">
-                      DevOps / Site Reliability Engineering
-                    </option>
-                    <option value="cloudEngineer">Cloud Engineer</option>
-                    <option value="ux/uiDesigner">UX/UI Designer</option>
-                    <option value="productManager">Product Manager</option>
-                    <option value="softwareTesting">Software Testing</option>
-                  </select>
-                </div>
+                {experience === "upload" && (
+                  <div className="form-step2-experience-upload">
+                    <label>Upload your Resume</label>
+                    <input type="file" />
+                  </div>
+                )}
+                {/* handle 2 different input as upload and manual */}
+                {experience === "manual" && (
+                  <div className="form-step2-experience-textarea">
+                    <div className="form-step2-experience-textarea-container">
+                      <label>Tell your Technical Skills</label>
+                      <textarea
+                        name=""
+                        id=""
+                        cols="30"
+                        rows="10"
+                        placeholder="Example: Python, React, Node.js, MongoDB, AWS, SQL, REST APIs, Git, Docker..."
+                      ></textarea>
+                      <label>Tell your Soft Skills</label>
+                      <textarea
+                        name=""
+                        id=""
+                        cols="30"
+                        rows="10"
+                        placeholder="Example: Teamwork, Communication, Problem-Solving, Leadership, Time Management..."
+                      ></textarea>
+                      <label>Tell your Work/Project History</label>
+                      <textarea
+                        name=""
+                        id=""
+                        cols="50"
+                        rows="10"
+                        placeholder="Start with your most recent role. Describe your main responsibilities and what you achieved (e.g., 'Implemented X which resulted in Y'). Include any significant personal projects."
+                      ></textarea>
+                    </div>
+                  </div>
+                )}
 
-                <div className="form-step-experience">
-                  <label>Years of Experience</label>
-                  <input type="range" min="0" max="20" step="1" />
+                <button onClick={handleStepChangeTo3}>Continue</button>
+              </div>
+            )}
+
+            {/* STEP 3: Review & Submit */}
+            {currentStep === 3 && (
+              <div className="form-container">
+                <div className="form-step-container">
+                  <div className="form-step-image">{/* IMage left */}</div>
+                  <div className="form-step-details">
+                    <h3>Review & Submit</h3>
+                    <p>
+                      Please review your information below and submit to receive
+                      your personalized career roadmap.
+                    </p>
+                  </div>
                 </div>
-                <button onClick={handleStepChangeTo2}>Continue</button>
+                <div className="form-step3-review">
+                  <h5>Summary of your Information</h5>
+                  <div className="form-step3-review-details">
+                    <p>
+                      <strong>Current Status:</strong> Student
+                    </p>
+                    <p>
+                      <strong>Target Path:</strong> Full Stack Developer
+                    </p>
+                    <p>
+                      <strong>Years of Experience:</strong> 2 years
+                    </p>
+                    <p>
+                      <strong>Technical Skills:</strong> Python, React, Node.js
+                    </p>
+                    <p>
+                      <strong>Soft Skills:</strong> Teamwork, Communication,
+                    </p>
+                    <p>
+                      <strong>Work/Project History:</strong> Intern at XYZ Corp,
+                      Developed a personal project on...
+                    </p>
+                  </div>
+                  {/* navigate to Reco Page */}
+                  <button>Submit</button>
+                </div>
               </div>
             )}
           </div>

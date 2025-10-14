@@ -1,4 +1,7 @@
-
+a{
+    color: inherit;
+    text-decoration: none;
+}
 .hero-heading{
     font-size: 2rem;
     font-weight: bold;
