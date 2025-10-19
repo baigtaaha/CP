@@ -3,6 +3,8 @@ import "./CSS/FormPage.css";
 import { useState, useRef } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import step1Image from "../Components/Assests/step1.png";
+import step2Image from "../Components/Assests/step2.png";
+import step3Image from "../Components/Assests/step3.png";
 
 const FormPage = () => {
   // state for step 1,2,3
@@ -14,19 +16,54 @@ const FormPage = () => {
 
   const [experience, setExperience] = useState("manual");
 
+  // drag and drop states and handlers
+  const [dragActive, setDragActive] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
 
+
+  const handleDrag = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(e.type === "dragenter" || e.type === "dragover");
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    const files = e.dataTransfer.files;
+    if (files && files[0]) {
+      console.log("Dropped file:", files[0]);
+    }
+  };
+
+  const handleBrowse = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setSelectedFile(file);
+      console.log("Browsed file:", file);
+    }
+  };
 
   // handle step change from 1 to 2
   const handleStepChangeTo2 = () => {
     setcurrentStep(2);
     setcurrentStepName("Provide your Experience");
   };
+  const handleStepBackTo1 = () => {
+    setcurrentStep(1);
+    setcurrentStepName("Context & Goal");
+  }
 
   // handle step change from 2 to 3
   const handleStepChangeTo3 = () => {
     setcurrentStep(3);
     setcurrentStepName("Review & Submit");
   };
+  const handleStepBackTo2 = () => {
+    setcurrentStep(2);
+    setcurrentStepName("Provide your Experience");
+  }
 
 
 // experience slider component
@@ -168,7 +205,9 @@ const FormPage = () => {
                       <p className="experience-value">{yearsOfExperience}</p>
                     </div>
                   </div>
-                  <button onClick={handleStepChangeTo2}>Continue</button>
+                  <div className="form-submission-btn">
+                    <button onClick={handleStepChangeTo2}>Continue</button>
+                  </div>
                 </div>
               </div>
             )}
@@ -177,7 +216,9 @@ const FormPage = () => {
             {currentStep === 2 && (
               <div className="form-container">
                 <div className="form-step-container">
-                  <div className="form-step-image">{/* IMage left */}</div>
+                  <div className="form-step-image">
+                    <img src={step2Image} alt="step1" />
+                  </div>
                   <div className="form-step-details">
                     <h3>Provide your Experience</h3>
                     <p>
@@ -202,9 +243,33 @@ const FormPage = () => {
                 </div>
 
                 {experience === "upload" && (
-                  <div className="form-step2-experience-upload">
-                    <label>Upload your Resume</label>
-                    <input type="file" />
+                  <div
+                    className={`upload-container ${dragActive ? "active" : ""}`}
+                    onDragEnter={handleDrag}
+                    onDragOver={handleDrag}
+                    onDragLeave={() => setDragActive(false)}
+                    onDrop={handleDrop}
+                  >
+                    {selectedFile ? (
+                      <div className="file-preview">
+                        <p>
+                          <strong>File Name:</strong> {selectedFile.name}
+                        </p>
+                        <p>
+                          <strong>Size:</strong>{" "}
+                          {(selectedFile.size / 1024).toFixed(2)} KB
+                        </p>
+                      </div>
+                    ) : (
+                      <>
+                        <p>Drag and drop your resume here</p>
+                        <p>Or browse to upload.</p>
+                        <label className="browse-btn">
+                          Browse
+                          <input type="file" onChange={handleBrowse} hidden />
+                        </label>
+                      </>
+                    )}
                   </div>
                 )}
                 {/* handle 2 different input as upload and manual */}
@@ -239,7 +304,10 @@ const FormPage = () => {
                   </div>
                 )}
 
-                <button onClick={handleStepChangeTo3}>Continue</button>
+                <div className="form-submission-btn">
+                  <button onClick={handleStepBackTo1}>Back</button>
+                  <button onClick={handleStepChangeTo3}>Continue</button>
+                </div>
               </div>
             )}
 
@@ -247,7 +315,9 @@ const FormPage = () => {
             {currentStep === 3 && (
               <div className="form-container">
                 <div className="form-step-container">
-                  <div className="form-step-image">{/* IMage left */}</div>
+                  <div className="form-step-image">
+                    <img src={step3Image} alt="step1" />
+                  </div>
                   <div className="form-step-details">
                     <h3>Review & Submit</h3>
                     <p>
@@ -280,7 +350,10 @@ const FormPage = () => {
                     </p>
                   </div>
                   {/* navigate to Reco Page */}
-                  <button>Submit</button>
+                  <div className="form-submission-btn">
+                    <button onClick={handleStepBackTo2}>Back</button>
+                    <button >Submit</button>
+                  </div>
                 </div>
               </div>
             )}

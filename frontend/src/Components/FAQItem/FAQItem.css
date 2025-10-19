@@ -1,0 +1,29 @@
+.faq-item {
+  padding: 0.5rem;
+  background-color: #272e3a;
+  border: none;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+}
+.question {
+  font-weight: 600;
+}
+.answer {
+  color: #9ba7bb;
+}
+
+.faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  cursor: pointer;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.arrow.open {
+  transform: rotate(180deg);
+}

@@ -6,6 +6,9 @@ import Home from "./Pages/Home";
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
 import FormPage from "./Pages/FormPage";
+import Features from "./Pages/Features";
+import About from "./Pages/About";
+import ContactUs from "./Pages/ContactUs";
 import Footer from "./Components/Footer/Footer";
 
 function App() {
@@ -19,6 +22,9 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/form" element={<FormPage />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<ContactUs />} />
         </Routes>
         <Footer />
       </BrowserRouter>

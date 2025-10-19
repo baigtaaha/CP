@@ -15,9 +15,15 @@ const Navbar = () => {
           <Link to="/">
             <li>HOME</li>
           </Link>
-          <li>FEATURES</li>
-          <li>ABOUT</li>
-          <li>CONTACT</li>
+          <Link to="/features">
+            <li>FEATURES</li>
+          </Link>
+          <Link to="/about">
+            <li>ABOUT</li>
+          </Link>
+          <Link to="/contact">
+            <li>CONTACT</li>
+          </Link>
         </ul>
       </div>
       <div className="navbar-user">

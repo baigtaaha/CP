@@ -50,6 +50,10 @@ ul {
   margin-right: 10px;
   cursor: pointer;
 }
+.footer-section-four-images {
+  display: flex;
+  align-items: center;
+}
 
 .footer-trademark {
   padding: 10px 0;

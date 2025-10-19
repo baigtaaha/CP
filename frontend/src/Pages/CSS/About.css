@@ -1,0 +1,34 @@
+.about{
+    color: white;
+    padding: 0px 150px 50px;
+}
+
+
+.about-team-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+.about-team-container img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 10px;
+}
+
+.about-team-details{
+    text-align: center;
+}
+
+.member-name{
+    font-weight: bold;
+    margin: 5px 0px;
+}
+.member-description{
+    color: grey;
+}
+
+.about-faqs h3{
+    margin-bottom: 2rem;
+}
+
+

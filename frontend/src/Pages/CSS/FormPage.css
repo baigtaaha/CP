@@ -26,11 +26,16 @@
   font-weight: 600;
 }
 
+.form-submission-btn{
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
 .form-step-container {
   display: flex;
   justify-content: center;
   gap: 1rem;
-  width: 100%;
   margin: 1rem;
 }
 h5 {
@@ -268,19 +273,10 @@ h5 {
 
 /* Step 2 */
 .form-step2-inputs {
+  display: flex;
+  align-items: center;
   margin-top: 20px;
   padding: 20px;
-}
-.form-step2-inputs button {
-  margin: 0 auto;
-  margin-bottom: 10px;
-  padding: 10px 20px;
-  background: none;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
 }
 
 .active-tab {
@@ -288,6 +284,38 @@ h5 {
   text-decoration: underline;
   color: white;
 }
+
+.upload-container {
+  border: 2px dashed #555;
+  padding: 40px;
+  text-align: center;
+  background-color: #1e1e1e;
+  color: #ccc;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease;
+}
+
+.upload-container.active {
+  border-color: #00bfa5;
+}
+.file-preview{
+  margin-top: 15px;
+  color: white;
+  font-size: 14px;
+}
+
+.browse-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #272e3a;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
 
 .form-step2-experience-textarea-container {
   margin-top: 20px;

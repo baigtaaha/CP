@@ -29,9 +29,11 @@ const Footer = () => {  return (
       </div>
       <div className="footer-section-four">
         <p className="footer-section-four-heading">Follow Us</p>
-        <img src={instagram} alt="instagram" />
-        <img src={twitter} alt="twitter" />
-        <img src={facebook} alt="facebook" />
+        <div className="footer-section-four-images">
+          <img src={instagram} alt="instagram" />
+          <img src={twitter} alt="twitter" />
+          <img src={facebook} alt="facebook" />
+        </div>
       </div>
     </div>
     <div className="footer-trademark">
