@@ -26,11 +26,12 @@ const generateAcessAndRefreshToken = async function (userId) {
 };
 
 const registerUser = asyncHandler(async (req, res) => {
+  console.log("Register User Req Body:", req.body);
   const { email, password, fullName, username, skills } = req.body;
 
-  if ([fullName, email, username, password].some((field) => !field?.trim())) {
-    throw new ApiError(400, "All fields are required");
-  }
+  // if ([fullName, email, username, password].some((field) => !field?.trim())) {
+  //   throw new ApiError(400, "All fields are required");
+  // }
 
   const existedUser = await User.findOne({
     $or: [{ username }, { email }],
@@ -73,20 +74,22 @@ const loginUser = asyncHandler(async (req, res) => {
 
   const { username, password } = req.body;
 
-  if (!username || !password) {
+  if (username === undefined || password === undefined) {
     throw new ApiError(400, "all fields are required");
   }
 
   const user = await User.findOne({ username });
 
-  if (!user) {
+  console.log(user);
+
+  if (user === undefined) {
     throw new ApiError(400, "Invalid user! please register");
   }
 
   const isPasswordValid = await user.isPasswordCorrect(password);
 
   if (!isPasswordValid) {
-    throw new ApiError(400, "Invalid password");
+    throw new ApiError(400, "", "Invalid password");
   }
 
   const { loggedInUser, accessToken, refreshToken } =
