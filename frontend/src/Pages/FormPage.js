@@ -2,6 +2,8 @@ import React from "react";
 import "./CSS/FormPage.css";
 import { useState, useRef } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
+import { toast } from "react-toastify";
+import pdf_icon from "../Components/Assests/pdf.png";
 import step1Image from "../Components/Assests/step1.png";
 import step2Image from "../Components/Assests/step2.png";
 import step3Image from "../Components/Assests/step3.png";
@@ -11,15 +13,8 @@ const FormPage = () => {
   const [currentStep, setcurrentStep] = useState(1);
   const [currentStepName, setcurrentStepName] = useState("Context & Goal");
 
-  // state for radio button
-  const [currentStatus, setCurrentStatus] = useState("");
-
-  const [experience, setExperience] = useState("manual");
-
   // drag and drop states and handlers
   const [dragActive, setDragActive] = useState(false);
-  const [selectedFile, setSelectedFile] = useState(null);
-
 
   const handleDrag = (e) => {
     e.preventDefault();
@@ -37,49 +32,98 @@ const FormPage = () => {
     }
   };
 
+  const [uploadStatus, setUploadStatus] = useState("idle"); // pending | success | error
+  const [uploadedFile, setUploadedFile] = useState(null);
   const handleBrowse = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      setSelectedFile(file);
-      console.log("Browsed file:", file);
+    if (!file) return;
+
+    if (file.type !== "application/pdf") {
+      toast.error("Only PDF files are allowed");
+      setUploadStatus("error");
+      return;
     }
+
+    setUploadStatus("pending");
+    setUploadedFile(file);
+
+    // Simulate upload delay
+    setTimeout(() => {
+      setUploadStatus("success");
+      toast.success("Resume uploaded successfully", {
+        theme: "dark",
+      });
+    }, 1500);
+  };
+
+  // scroll to top of the page function
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+    });
   };
 
   // handle step change from 1 to 2
   const handleStepChangeTo2 = () => {
-    setcurrentStep(2);
-    setcurrentStepName("Provide your Experience");
+    if (
+      currentStatus === "" ||
+      targetGroup === "" ||
+      yearsOfExperience === ""
+    ) {
+      toast.error("Please fill all the mandatory fields before proceeding.", {
+        autoClose: 2000,
+        position: "top-center",
+        theme: "dark",
+      });
+    } else {
+      setcurrentStep(2);
+      setcurrentStepName("Provide your Experience");
+      scrollToTop();
+    }
   };
   const handleStepBackTo1 = () => {
     setcurrentStep(1);
     setcurrentStepName("Context & Goal");
-  }
+    scrollToTop();
+  };
 
   // handle step change from 2 to 3
   const handleStepChangeTo3 = () => {
     setcurrentStep(3);
     setcurrentStepName("Review & Submit");
+    scrollToTop();
   };
   const handleStepBackTo2 = () => {
     setcurrentStep(2);
     setcurrentStepName("Provide your Experience");
-  }
+    scrollToTop();
+  };
 
+  // experience slider component
+  // State to manage the slider's current value (defaulting to 0)
+  const [yearsOfExperience, setYearsOfExperience] = useState(0);
+  const minRange = 0;
+  const maxRange = 15;
 
-// experience slider component
-    // 1. State to manage the slider's current value (defaulting to 5)
-    const [yearsOfExperience, setYearsOfExperience] = useState(5);
-    const minRange = 0;
-    const maxRange = 20;
+  // Calculate the percentage fill for the slider track style
+  const percentage =
+    ((yearsOfExperience - minRange) / (maxRange - minRange)) * 100;
 
-    // Calculate the percentage fill for the slider track style
-    const percentage = ((yearsOfExperience - minRange) / (maxRange - minRange)) * 100;
-
-    // Handler to update the state when the slider is moved
-    const handleSliderChange = (event) => {
-      setYearsOfExperience(event.target.value);
-    };
+  // Handler to update the state when the slider is moved
+  const handleSliderChange = (event) => {
+    setYearsOfExperience(event.target.value);
+  };
   const nodeRef = useRef(null);
+
+  // states of forms step 1
+  const [currentStatus, setCurrentStatus] = useState("");
+  const [targetGroup, setTargetGroup] = useState("");
+
+  // states of forms step 2
+  // (handled above in drag and drop section)
+
+  // states of forms step 3
+
   return (
     <div className="form-page">
       <TransitionGroup className="form-transition-group">
@@ -113,9 +157,9 @@ const FormPage = () => {
                     <h3>Context & Goals</h3>
                     <p>
                       Tell us about your current situation and what you're
-                      hoping to achieve. This helps us tailor your career
-                      roadmap.
+                      hoping to achieve.
                     </p>
+                    <p>This helps us tailor your career roadmap.</p>
                   </div>
                 </div>
                 <div className="form-step1-inputs">
@@ -137,8 +181,8 @@ const FormPage = () => {
                             name="currentStatusGroup"
                             value={status}
                             checked={currentStatus === status}
-                            onChange={() => setCurrentStatus(status)} // Redundant but good practice
                             className="hidden-radio"
+                            required
                           />
 
                           {/* Custom radio circle/indicator */}
@@ -155,14 +199,20 @@ const FormPage = () => {
 
                   <div className="form-step-target">
                     <h5>Target Group</h5>
-                    <select name="target" id="">
-                      <option value="default" disabled selected>
+                    <select
+                      name="target"
+                      id="targetGroup"
+                      value={targetGroup}
+                      onChange={(e) => setTargetGroup(e.target.value)}
+                      required
+                    >
+                      <option value="" disabled selected>
                         Select your target path
                       </option>
                       <option value="fullStackDeveloper">
                         Full Stack Developer
                       </option>
-                      <option value="dataScientist">Data Scientiest</option>
+                      <option value="dataScientist">Data Scientist</option>
                       <option value="frontEndDeveloper">
                         Frontend Developer
                       </option>
@@ -186,27 +236,28 @@ const FormPage = () => {
                   <div className="form-step-experience">
                     <h5>Years of Experience</h5>
                     <div className="form-step-experience-slider">
-                      {/* 2. Label and the input wrapper */}
                       <label htmlFor="experience-range">Years</label>
-
                       <input
                         type="range"
                         id="experience-range"
                         min={minRange}
                         max={maxRange}
                         step="1"
-                        value={yearsOfExperience} // Controlled value
-                        onChange={handleSliderChange} // Update handler
-                        // 3. Inline style for the track fill (crucial for the visual effect)
+                        value={yearsOfExperience}
+                        onChange={handleSliderChange}
                         style={{ "--track-fill-percent": `${percentage}%` }}
+                        required
                       />
-
-                      {/* 4. Dynamic text display */}
                       <p className="experience-value">{yearsOfExperience}</p>
                     </div>
                   </div>
                   <div className="form-submission-btn">
-                    <button onClick={handleStepChangeTo2}>Continue</button>
+                    <button
+                      onClick={handleStepChangeTo2}
+                      className="continue-btn"
+                    >
+                      Continue
+                    </button>
                   </div>
                 </div>
               </div>
@@ -228,21 +279,7 @@ const FormPage = () => {
                   </div>
                 </div>
                 <div className="form-step2-inputs">
-                  <button
-                    onClick={() => setExperience("upload")}
-                    className={experience === "upload" ? "active-tab" : ""}
-                  >
-                    Upload Resume (PDF)
-                  </button>
-                  <button
-                    onClick={() => setExperience("manual")}
-                    className={experience === "manual" ? "active-tab" : ""}
-                  >
-                    Manual Text Input
-                  </button>
-                </div>
-
-                {experience === "upload" && (
+                  <h3>Upload your Resume</h3>
                   <div
                     className={`upload-container ${dragActive ? "active" : ""}`}
                     onDragEnter={handleDrag}
@@ -250,63 +287,78 @@ const FormPage = () => {
                     onDragLeave={() => setDragActive(false)}
                     onDrop={handleDrop}
                   >
-                    {selectedFile ? (
-                      <div className="file-preview">
-                        <p>
-                          <strong>File Name:</strong> {selectedFile.name}
-                        </p>
-                        <p>
-                          <strong>Size:</strong>{" "}
-                          {(selectedFile.size / 1024).toFixed(2)} KB
-                        </p>
-                      </div>
-                    ) : (
+                    <>
+                      <img
+                        className="pdf-image"
+                        src={pdf_icon}
+                        alt="pdf icon"
+                      />
+                      <p>Drag and drop your resume</p>
+                      <p>OR</p>
+                      <label className="browse-btn">
+                        Browse
+                        <input
+                          type="file"
+                          onChange={handleBrowse}
+                          hidden
+                          accept=".pdf"
+                        />
+                      </label>
+                    </>
+                    {uploadStatus === "pending" && (
+                      <p className="upload-status">Uploading...</p>
+                    )}
+                    {uploadStatus === "success" && uploadedFile && (
                       <>
-                        <p>Drag and drop your resume here</p>
-                        <p>Or browse to upload.</p>
-                        <label className="browse-btn">
-                          Browse
-                          <input type="file" onChange={handleBrowse} hidden />
-                        </label>
+                        <p className="upload-status">
+                          Uploaded: {uploadedFile.name}
+                        </p>
+                        <p>Size: {(uploadedFile.size / 1024).toFixed(2)} KB</p>
                       </>
                     )}
                   </div>
-                )}
-                {/* handle 2 different input as upload and manual */}
-                {experience === "manual" && (
+                  <div className="divider">
+                    <span className="line"></span>
+                    <span className="text">or</span>
+                    <span className="line"></span>
+                  </div>
+                  <h3>Manually Enter Experience</h3>
                   <div className="form-step2-experience-textarea">
                     <div className="form-step2-experience-textarea-container">
-                      <label>Tell your Technical Skills</label>
-                      <textarea
-                        name=""
-                        id=""
-                        cols="30"
-                        rows="10"
-                        placeholder="Example: Python, React, Node.js, MongoDB, AWS, SQL, REST APIs, Git, Docker..."
-                      ></textarea>
-                      <label>Tell your Soft Skills</label>
-                      <textarea
-                        name=""
-                        id=""
-                        cols="30"
-                        rows="10"
-                        placeholder="Example: Teamwork, Communication, Problem-Solving, Leadership, Time Management..."
-                      ></textarea>
-                      <label>Tell your Work/Project History</label>
-                      <textarea
-                        name=""
-                        id=""
-                        cols="50"
-                        rows="10"
-                        placeholder="Start with your most recent role. Describe your main responsibilities and what you achieved (e.g., 'Implemented X which resulted in Y'). Include any significant personal projects."
-                      ></textarea>
+                      <div>
+                        <label>Tell your Skills</label>
+                        <textarea
+                          name=""
+                          id=""
+                          cols="30"
+                          rows="10"
+                          placeholder="Example: Python, React, MongoDB, AWS, SQL, Team Leadership, Communication, Problem-Solving..."
+                        ></textarea>
+                      </div>
+                      <div>
+                        <label>Tell your Work/Project History</label>
+                        <textarea
+                          name=""
+                          id=""
+                          cols="50"
+                          rows="10"
+                          placeholder="Start with your most recent role. Describe your main responsibilities and what you achieved (e.g., 'Implemented X which resulted in Y'). Include any significant personal projects."
+                        ></textarea>
+                      </div>
                     </div>
                   </div>
-                )}
+                </div>
 
                 <div className="form-submission-btn">
-                  <button onClick={handleStepBackTo1}>Back</button>
-                  <button onClick={handleStepChangeTo3}>Continue</button>
+                  <button onClick={handleStepBackTo1} className="back-btn">
+                    Back
+                  </button>
+                  <button
+                    onClick={handleStepChangeTo3}
+                    className="continue-btn"
+                  >
+                    Continue
+                  </button>
                 </div>
               </div>
             )}
@@ -351,8 +403,10 @@ const FormPage = () => {
                   </div>
                   {/* navigate to Reco Page */}
                   <div className="form-submission-btn">
-                    <button onClick={handleStepBackTo2}>Back</button>
-                    <button >Submit</button>
+                    <button onClick={handleStepBackTo2} className="back-btn">
+                      Back
+                    </button>
+                    <button className="continue-btn">Submit</button>
                   </div>
                 </div>
               </div>

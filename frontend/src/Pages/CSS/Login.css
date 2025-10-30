@@ -80,3 +80,20 @@
 .login a:hover{
     text-decoration: underline;
 }
+
+/* RESPONSIVENESS */
+@media (max-width: 800px) {
+    .login{
+        height: auto;
+        padding: 20px 0px;
+    }
+    .login-form input{
+        width: 300px;
+    }
+}
+
+@media (max-width: 550px) {
+    .login-form input{
+        width: 250px;
+    }
+}

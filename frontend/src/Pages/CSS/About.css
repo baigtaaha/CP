@@ -2,8 +2,9 @@
     color: white;
     padding: 0px 150px 50px;
 }
-
-
+.about p{
+    text-align: justify;
+}
 .about-team-container{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -16,6 +17,9 @@
 }
 
 .about-team-details{
+    text-align: center;
+}
+.about-team-details p{
     text-align: center;
 }
 
@@ -31,4 +35,37 @@
     margin-bottom: 2rem;
 }
 
+/* RESPONSIVENESS */
+@media (max-width: 800px) {
+    .about{
+        padding: 0px 20px 50px;
+    }
+    .about h1{
+        text-align: center;
+    }
+    .about-team-container{
+        grid-template-columns: 1fr 1fr;
+    }
+    .about-team-container img {
+        width: 120px;
+        height: 120px;
+    }
+}
 
+@media (max-width:500px) {
+    .about{
+        padding: 0px 20px 10px;
+    }
+    .about h1{
+        font-size: 1.5rem;
+    }
+    .about h3{
+        font-size: 1rem;
+    }
+    .about p{
+        font-size: 0.8rem;
+    }
+    .about-team-container{
+        grid-template-columns: 1fr;
+    }
+}

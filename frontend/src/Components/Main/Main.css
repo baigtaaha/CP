@@ -11,10 +11,10 @@
   color: white;
   text-align: center;
 }
-.main-heading p{
-    color: #9ea3ae;
-    font-size: 1rem;
-    font-weight: 400;
+.main-heading p {
+  color: #9ea3ae;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .main-details {
@@ -23,65 +23,136 @@
   gap: 2rem;
   margin-top: 2rem;
 }
-.main-details p{
-    color: #9ea3ae;
+.main-details p {
+  color: #9ea3ae;
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  text-align: justify;
+}
+.main-details-image-container {
+  width: 80px;
+  height: 80px;
+  background-color: #2563eb;
+  border-radius: 50%;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.main-details-image-container img {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.main-details-courses {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  border-radius: 10px;
+  background-color: #222936;
+}
+.main-details-courses h5 {
+  font-size: 1.5rem;
+}
+
+.main-details-roadmaps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: #222936;
+}
+.main-details-roadmaps h5 {
+  font-size: 1.5rem;
+}
+
+.main-details-projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: #222936;
+}
+.main-details-projects h5 {
+  font-size: 1.5rem;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 800px) {
+    .main{
+        padding: 1rem;
+    }
+  .main-heading {
     font-size: 0.9rem;
-    font-weight: 400;
-    margin-bottom: 1rem;
-    text-align: justify;
-}
-.main-details-image-container{
-    width: 80px;
-    height: 80px;
-    background-color: #2563EB;
-    border-radius: 50%;
-    margin-top: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.main-details-image-container img{
-    width: 50%;
-    height: 50%;
-    object-fit: contain;
-}
-
-.main-details-courses{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem;
-    gap: 0.5rem;
-    border-radius: 10px;
-    background-color: #222936;
-}
-.main-details-courses h5{
-    font-size: 1.5rem;
-}
-
-
-.main-details-roadmaps{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    border-radius: 10px;
-    background-color: #222936;
-}
-.main-details-roadmaps h5{
-    font-size: 1.5rem;
+  }
+  .main-heading p {
+    font-size: 0.8rem;
+  }
+  .main-details {
+    gap: 10px;
+  }
+  .main-details p {
+    font-size: 0.9rem;
+    text-align: start;
+  }
+  .main-details-courses {
+    padding: 0.5rem;
+    gap: 5px;
+    height: fit-content;
+  }
+  .main-details-courses h5 {
+    font-size: 1rem;
+  }
+  .main-details-roadmaps {
+    padding: 0.5rem;
+    gap: 5px;
+    height: fit-content;
+  }
+  .main-details-roadmaps h5 {
+    font-size: 1rem;
+  }
+  .main-details-projects {
+    padding: 0.5rem;
+    gap: 5px;
+    height: fit-content;
+  }
+  .main-details-projects h5 {
+    font-size: 1rem;
+  }
+  .main-details-image-container {
+    margin: 0;
+    width: 60px;
+    height: 60px;
+  }
 }
 
-.main-details-projects{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    border-radius: 10px;
-    background-color: #222936;
-}
-.main-details-projects h5{
-    font-size: 1.5rem;
+@media (max-width: 550px) {
+  .main-heading h1{
+    font-size: 24px;
+  }
+    .main-details {
+      grid-template-columns: 1fr;
+    }
+    .main-details-image-container {
+      margin: 0;
+      width: 60px;
+      height: 60px;
+    }
+    .main-details h5{
+        font-size: 1.2rem;
+        margin: 0.5rem 0;
+    }
+    .main-details p {
+      font-size: 1rem;
+    }
 }

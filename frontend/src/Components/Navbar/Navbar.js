@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Navbar.css";
 import { Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
+
+  const [showMenu, setShowMenu] = useState(false);
+
   const navigate = useNavigate();
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -15,22 +18,55 @@ const Navbar = () => {
           <Link to="/">PathFinder</Link>
         </h2>
       </div>
-      <div className="navbar-links">
+
+      {/* Dropdown toggle for mobile */}
+      <div className="navbar-dropdown-toggle">
+        <button
+          className={`dropdown-toggle ${showMenu ? "rotated" : ""}`}
+          onClick={() => setShowMenu(!showMenu)}
+        >
+          ▼
+        </button>
+      </div>
+
+      {/* Full nav links for desktop */}
+      <div className="navbar-links full-nav">
         <ul>
-          <Link to="/">
-            <li>HOME</li>
-          </Link>
-          <Link to="/features">
-            <li>FEATURES</li>
-          </Link>
-          <Link to="/about">
-            <li>ABOUT</li>
-          </Link>
-          <Link to="/contact">
-            <li>CONTACT</li>
-          </Link>
+          <li>
+            <Link to="/">HOME</Link>
+          </li>
+          <li>
+            <Link to="/features">FEATURES</Link>
+          </li>
+          <li>
+            <Link to="/about">ABOUT</Link>
+          </li>
+          <li>
+            <Link to="/contact">CONTACT</Link>
+          </li>
         </ul>
       </div>
+
+      {/* Collapsible mobile menu */}
+      {showMenu && (
+        <div className="navbar-links mobile-nav">
+          <ul>
+            <li>
+              <Link to="/">HOME</Link>
+            </li>
+            <li>
+              <Link to="/features">FEATURES</Link>
+            </li>
+            <li>
+              <Link to="/about">ABOUT</Link>
+            </li>
+            <li>
+              <Link to="/contact">CONTACT</Link>
+            </li>
+          </ul>
+        </div>
+      )}
+
       {!localStorage.getItem("token") ? (
         <div className="navbar-user">
           <Link to="/login">

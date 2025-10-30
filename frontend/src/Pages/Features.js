@@ -16,16 +16,12 @@ const Features = () => {
   return (
     <div className="features">
       <div className="features-main-heading">
-        <h3>PathFinder Features</h3>
-        <p>
-          Explore the powerful features that makes PathFinder the ultimate tool
-          for career development.
-        </p>
+        <h1>PathFinder Features</h1>
       </div>
       <div className="features-lists">
         {/* Course */}
         <div className="features-lists-details">
-          <h1>Personalized Course Recommendations</h1>
+          <h3>Personalized Course Recommendations</h3>
           <p>
             PathFinder analyzes your skills, interests, and career goals to
             recommend the most relevant courses. Our intelligent algorithm
@@ -62,7 +58,7 @@ const Features = () => {
 
         {/* Roadmaps */}
         <div className="features-lists-details">
-          <h1>Roadmap Generation</h1>
+          <h3>Roadmap Generation</h3>
           <p>
             PathFinder creates detailed roadmaps to guide you through your
             career journey. Each roadmap outlines the steps, courses, and
@@ -98,7 +94,7 @@ const Features = () => {
 
         {/* Project */}
         <div className="features-lists-details">
-          <h1>Project Details</h1>
+          <h3>Project Details</h3>
           <p>
             PathFinder provides in-depth details on projects that can enhance
             your portfolio and skills. Access project descriptions, required
@@ -140,7 +136,7 @@ const Features = () => {
           professional aspirations.
         </p>
         <Link to="/form">
-          <button className="features-cta-button">Get Started</button>{" "}
+          <button className="features-cta-button">Get Started</button>
         </Link>
       </div>
     </div>

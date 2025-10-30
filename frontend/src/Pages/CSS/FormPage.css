@@ -58,6 +58,34 @@ h5 {
   margin: 1rem 0;
   line-height: 1.5rem;
 }
+.continue-btn{
+  margin: 0 auto;
+  margin-bottom: 10px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+}
+.back-btn{
+  margin: 0 auto;
+  margin-bottom: 10px;
+  padding: 10px 20px;
+  background-color: #242833;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+}
 
 /* Styling for the main content container in Step 1 */
 .form-step1-inputs-details {
@@ -112,9 +140,9 @@ h5 {
   border: 2px solid #aaa; /* Gray outline */
   border-radius: 50%;
   margin-right: 15px;
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-shrink: 0; /* Prevents it from shrinking */
   transition: all 0.2s ease-in-out;
 }
@@ -122,8 +150,8 @@ h5 {
 /* Inner dot when selected */
 .radio-indicator::after {
   content: "";
-  width: 10px;
-  height: 10px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background-color: transparent;
   transition: all 0.2s ease-in-out;
@@ -131,11 +159,11 @@ h5 {
 
 /* Change indicator when the parent card is selected */
 .custom-radio-card.selected .radio-indicator {
-  border-color: #007bff; /* Blue outline */
+  border-color: black; /* Blue outline */
 }
 
 .custom-radio-card.selected .radio-indicator::after {
-  background-color: #007bff; /* Blue fill for the inner dot */
+  background-color: white; /* Blue fill for the inner dot */
 }
 
 /* Style the label text */
@@ -273,10 +301,36 @@ h5 {
 
 /* Step 2 */
 .form-step2-inputs {
-  display: flex;
-  align-items: center;
   margin-top: 20px;
   padding: 20px;
+}
+.form-step2-inputs h3{
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.pdf-image{
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
+  filter: brightness(0) invert(1);;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+.line{
+  flex: 1;
+  height: 1px;
+  background-color: #ccc;
+}
+.text{
+  color: white;
+  font-weight: bold;
+  white-space: nowrap;
 }
 
 .active-tab {
@@ -286,6 +340,7 @@ h5 {
 }
 
 .upload-container {
+  margin: 0 auto;
   border: 2px dashed #555;
   padding: 40px;
   text-align: center;
@@ -293,6 +348,7 @@ h5 {
   color: #ccc;
   border-radius: 8px;
   margin-bottom: 20px;
+  width: 30%;
   transition: border-color 0.3s ease;
 }
 
@@ -316,22 +372,35 @@ h5 {
   font-weight: bold;
 }
 
+.upload-status {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 8px;
+  color: white;
+}
 
+.form-step2-experience-textarea{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .form-step2-experience-textarea-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 80%;
   margin-top: 20px;
-  padding: 25px;
-  margin-right: 10px;
+  margin: 0, auto;
 }
 
 .form-step2-experience-textarea-container label {
   display: block;
   margin-bottom: 8px;
-  font-weight: bold;
   color: white;
 }
 
 .form-step2-experience-textarea-container textarea {
-  width: 100%;
+  width: 50%;
   padding: 10px;
   margin-bottom: 20px;
   border-radius: 6px;
@@ -340,39 +409,36 @@ h5 {
   font-size: 14px;
 }
 
-/* Technical Skills */
-.form-step2-experience-textarea-container textarea:nth-of-type(1) {
+.form-step2-experience-textarea-container textarea {
   background-color: #f0f8ff;
-  border-left: 4px solid #007acc;
+  border: 1px solid #ccc;
+  color: #333;
 }
-
-/* Soft Skills */
-.form-step2-experience-textarea-container textarea:nth-of-type(2) {
-  background-color: #fff8dc;
-  border-left: 4px solid #daa520;
-}
-
-/* Work/Project History */
-.form-step2-experience-textarea-container textarea:nth-of-type(3) {
-  background-color: #f5f5f5;
-  border-left: 4px solid #696969;
-}
-
-.form-container button {
-  margin: 0 auto;
-  margin-bottom: 10px;
-  padding: 10px 20px;
-  background-color: #007bff;
+.form-step2-experience-textarea-container textarea:focus {
+  outline: none;
+  border-color: #007bff; 
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2); 
+  background-color: #1f1f1f; 
+  transition: all 0.3s ease;
   color: white;
+}
+
+
+.form-step2-button-group{
+  background: none;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.form-step2-button-group button{
+  width: 48%;
+  padding: 10px 0;
   border: none;
   border-radius: 5px;
-  cursor: pointer;
+  color: white;
   font-size: 16px;
-  display: flex;
-  justify-content: center;
-}
-.form-container button:hover {
-  background-color: #0056b3;
+  background: none;
+  cursor: pointer;
 }
 
 /* Step 3 */
@@ -380,4 +446,96 @@ h5 {
   margin-top: 20px;
   padding: 20px;
   color: white;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 800px) {
+  .form-step-container {
+    /* flex-direction: column; */
+    align-items: center;
+  }
+
+  .form-step-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .form-step-experience-slider label,
+  .experience-value {
+    width: auto;
+  }
+  .form-step2-experience-textarea-container {
+    grid-template-columns: 1fr;
+  }
+  .form-step2-experience-textarea-container textarea {
+    width: 100%;
+  }
+  .upload-container {
+    width: 80%;
+  }
+  .form-step-target{
+    padding: 0 20px;
+  }
+  .form-step-experience{
+    padding: 0 20px;
+  }
+  .form-step-target select {
+    width: 50%;
+    margin-left: 10px;
+  }
+}
+
+@media (max-width:550px) {
+  .form-progress-bar-container{
+    margin-top: 55px;
+  }
+  .form-step-container{
+    flex-direction: column;
+    align-items: center;
+  }
+  .form-step-image img {
+    display: none;
+  }
+  .form-step-details h3{
+    font-size: 24px;
+    text-align: center;
+    margin: 0;
+  }
+  .form-step1-inputs{
+    padding: 0 10px;
+  }
+  .form-step1-inputs-details{
+    padding: 0 ;
+  }
+  .form-step-target{
+    padding: 0 ;
+  }
+  .form-step-experience{
+    padding: 0 ;
+  }
+  .form-step-target select {
+    width: 70%;
+    margin-left: 10px;
+  }
+  .form-step2-inputs{
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .upload-container {
+    width: 70%;
+  }
+  .form-step2-experience-textarea-container {
+    width: 60%;
+  }
+  .form-step2-experience-textarea-container div{
+    width: 100%;
+  }
+  .form-step3-review h5{
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+  .form-step3-review-details{
+    margin-top: 0;
+    padding: 0 20px;
+  }
 }

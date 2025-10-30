@@ -81,3 +81,21 @@
 .register a:hover{
     text-decoration: underline;
 }
+
+/* RESPONSIVENESS */
+@media (max-width: 550px) {
+    .register h1{
+        font-size: 1.5rem;
+    }
+    .register h5{
+        font-size: 1rem;
+    }
+    .register-form{
+        gap: 15px;
+    }
+    .register-form input{
+        width: 250px;
+    }
+
+
+}

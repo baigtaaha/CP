@@ -42,3 +42,36 @@ a{
 .hero-button button:hover{
     background-color: #1e40af;
 }
+
+/* RESPONSIVENESS */
+@media (max-width: 800px) {
+    .hero-heading{
+        font-size: 1.1rem;
+    }
+    .hero-heading h1{
+        margin: 5px;
+    }
+    .hero-details{
+        font-size: 0.9rem;
+    }
+    .hero-button button{
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-heading{
+        font-size: 1rem;
+    }
+    .hero-heading h1{
+        margin: 50px 0 0 0;
+    }
+    .hero-details{
+        font-size: 0.6rem;
+    }
+    .hero-button button{
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
