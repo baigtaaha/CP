@@ -10,7 +10,7 @@ const geminiApiCall = async function (filePath) {
   let uploadedFile = null;
   try {
     ai = new GoogleGenAI({
-      apiKey: process.env.RECOMMENDATION_GEMINI_API_KEY,
+      apiKey: process.env.MANAN_GEMINI_API_KEY,
     });
 
     const uploadBuffer = await fs.readFile(filePath);
@@ -37,7 +37,9 @@ const geminiApiCall = async function (filePath) {
     const promptText =
       "Analyze the attached PDF resume meticulously. " +
       "Extract only skills, project, work experience(if present in resume) data elements into the JSON format. " +
-      "Be comprehensive with the skills list and accurate with experience calculation.";
+      "Be comprehensive with the skills list and accurate with experience calculation." +
+      "if any section you find invalid / empty that section as null for example if skills are not mentioned" +
+      "make the skills key as null";
 
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
@@ -75,7 +77,7 @@ const geminiApiCall = async function (filePath) {
 const fetchResumeData = asyncHandler(async (req, res) => {
   const filePath = req.file.path;
 
-  if (!filePath) {
+  if (!filePath || filePath === undefined) {
     throw new ApiError(401, "Resume file is required");
   }
 
@@ -88,9 +90,29 @@ const fetchResumeData = asyncHandler(async (req, res) => {
     );
   }
 
+  // TODO: add a check mark - if resume does'nt contain required sections like skills / projects
+
+  if (resumeData.skills == null || resumeData.projects == null) {
+    throw new ApiError(400, "Resume format is invalid");
+  }
+
   return res
     .status(200)
     .json(new ApiResponse(201, "Resume data fetched", userResumeData));
 });
 
-export { fetchResumeData };
+const recommendation = asyncHandler(async (req, res) => {
+  /**
+   * get data from frontend
+   *
+   * make a prompt using string interpolation - injecting user data
+   *
+   * make an api call to gemini model and get the response
+   *
+   * save the user's data got from frontend in db
+   *
+   * send the ai response to frontend
+   */
+});
+
+export { fetchResumeData, recommendation };
