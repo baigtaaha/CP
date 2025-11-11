@@ -22,10 +22,6 @@ const userSchema = new Schema({
     type: String,
     required: true,
   },
-  skills: {
-    type: [String],
-    default: [],
-  },
   refreshToken: {
     type: String,
   },
@@ -33,7 +29,7 @@ const userSchema = new Schema({
 
 // before saving to user schema in db:
 userSchema.pre("save", async function (next) {
-  // check if password is changed while updaing something in user schema
+  // check if password is changed while updating something in user schema
   if (!this.isModified("password")) return next();
 
   this.password = await bcrypt.hash(this.password, 10);

@@ -62,14 +62,6 @@ const registerUser = asyncHandler(async (req, res) => {
 });
 
 const loginUser = asyncHandler(async (req, res) => {
-  /** get login deatils from req.body
-   * check if any empty fields
-   * find the user in db
-   * check if user exist if not throw user does'nt exist
-   * validate user password
-   * if correct password - generate access and refresh token
-   * send res
-   */
 
   const { username, password } = req.body;
 

@@ -28,6 +28,9 @@ app.get("/", (_, res) => {
 });
 
 import userRouter from "./routes/users.route.js";
+import responseRouter from "./routes/response.routes.js";
+// user route
 app.use("/api/v1/users", userRouter);
+app.use("/api/v1/data", responseRouter);
 
 export { app };
