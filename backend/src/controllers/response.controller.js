@@ -84,16 +84,7 @@ const fetchResumeData = asyncHandler(async (req, res) => {
   const userResumeData = await geminiApiCall(filePath);
 
   if (!userResumeData || userResumeData === undefined) {
-    throw new ApiError(
-      500,
-      "Internal server error: api call failed please try again"
-    );
-  }
-
-  // TODO: add a check mark - if resume does'nt contain required sections like skills / projects
-
-  if (resumeData.skills == null || resumeData.projects == null) {
-    throw new ApiError(400, "Resume format is invalid");
+    throw new ApiError(500, "Internal server error: please try again");
   }
 
   return res
