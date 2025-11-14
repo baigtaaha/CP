@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect,} from "react";
+import React, { useContext, useState, useEffect, useNavigate} from "react";
 import "./CSS/Register.css";
 import { AppContext } from "../Context/AppContext";
 import axios from "axios";
@@ -11,6 +11,8 @@ const Register = () => {
   const [password, setPassword] = useState("");
   const skills = null
   const { token, setToken, backendURL } = useContext(AppContext);
+
+  const navigate = useNavigate();
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -28,6 +30,8 @@ const Register = () => {
         setToken(response.data.token);
         localStorage.setItem("token", response.data.token);
         toast.success("Account Created Successfully");
+        // Redirect to home Page
+        navigate("/");
       } else {
         toast.error(response.data.errors);
       }

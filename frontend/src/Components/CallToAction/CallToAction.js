@@ -1,11 +1,8 @@
 import React from "react";
 import "./CallToAction.css";
-import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 const CallToAction = () => {
-  const notify_form = () => {
-      toast("navigate to form page");
-    };
   return (
     <div className="cta">
       <div className="cta-heading">
@@ -13,7 +10,9 @@ const CallToAction = () => {
         <p>Join PathFinder today and embark on your journey to success!</p>
       </div>
       <div className="cta-button">
-        <button onClick={notify_form}>Get Started</button>
+        <Link to="/form">
+          <button>Get Started</button>
+        </Link>
       </div>
     </div>
   );

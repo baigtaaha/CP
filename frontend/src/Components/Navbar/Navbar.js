@@ -1,15 +1,18 @@
 import React, { useState } from "react";
 import "./Navbar.css";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const Navbar = () => {
-
   const [showMenu, setShowMenu] = useState(false);
 
   const navigate = useNavigate();
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/");
+    toast.success("Logout successfully", {
+      theme: "dark",
+    });
   };
   return (
     <div className="navbar">

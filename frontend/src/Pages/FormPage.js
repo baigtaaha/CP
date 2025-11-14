@@ -3,18 +3,33 @@ import "./CSS/FormPage.css";
 import { useState, useRef } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import { toast } from "react-toastify";
+import { CircleLoader } from "react-spinners";
 import pdf_icon from "../Components/Assests/pdf.png";
 import step1Image from "../Components/Assests/step1.png";
 import step2Image from "../Components/Assests/step2.png";
 import step3Image from "../Components/Assests/step3.png";
 
 const FormPage = () => {
-  // state for step 1,2,3
+  // state management
   const [currentStep, setcurrentStep] = useState(1);
   const [currentStepName, setcurrentStepName] = useState("Context & Goal");
 
+  // states for step 1
+  const [currentStatus, setCurrentStatus] = useState("");
+  const [targetGroup, setTargetGroup] = useState("");
+  const [yearsOfExperience, setYearsOfExperience] = useState(0);
+
+  // states of step 2
+  const [skills, setSkills] = useState("");
+  const [workExperience, setWorkExperience] = useState("");
+  const [projects, setProjects] = useState("");
+  // const [isParsing, setIsParsing] = useState(false); // New: Loader state
+  // const [parseError, setParseError] = useState("");
+
   // drag and drop states and handlers
   const [dragActive, setDragActive] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState("idle");
+  const [uploadedFile, setUploadedFile] = useState(null);
 
   const handleDrag = (e) => {
     e.preventDefault();
@@ -29,11 +44,10 @@ const FormPage = () => {
     const files = e.dataTransfer.files;
     if (files && files[0]) {
       console.log("Dropped file:", files[0]);
+      // api call for parsing
     }
   };
 
-  const [uploadStatus, setUploadStatus] = useState("idle"); // pending | success | error
-  const [uploadedFile, setUploadedFile] = useState(null);
   const handleBrowse = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -60,6 +74,7 @@ const FormPage = () => {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
+      behavior: "smooth",
     });
   };
 
@@ -70,9 +85,8 @@ const FormPage = () => {
       targetGroup === "" ||
       yearsOfExperience === ""
     ) {
-      toast.error("Please fill all the mandatory fields before proceeding.", {
+      toast.error("Please fill all the fields before proceeding.", {
         autoClose: 2000,
-        position: "top-center",
         theme: "dark",
       });
     } else {
@@ -89,6 +103,13 @@ const FormPage = () => {
 
   // handle step change from 2 to 3
   const handleStepChangeTo3 = () => {
+    if (!skills || skills.trim().length < 5) {
+      toast.error("Skills field is mandatory and must contain some text.", {
+        autoClose: 3000,
+        theme: "dark",
+      });
+      return;
+    }
     setcurrentStep(3);
     setcurrentStepName("Review & Submit");
     scrollToTop();
@@ -101,23 +122,16 @@ const FormPage = () => {
 
   // experience slider component
   // State to manage the slider's current value (defaulting to 0)
-  const [yearsOfExperience, setYearsOfExperience] = useState(0);
   const minRange = 0;
   const maxRange = 15;
-
   // Calculate the percentage fill for the slider track style
   const percentage =
     ((yearsOfExperience - minRange) / (maxRange - minRange)) * 100;
-
   // Handler to update the state when the slider is moved
   const handleSliderChange = (event) => {
     setYearsOfExperience(event.target.value);
   };
   const nodeRef = useRef(null);
-
-  // states of forms step 1
-  const [currentStatus, setCurrentStatus] = useState("");
-  const [targetGroup, setTargetGroup] = useState("");
 
   // states of forms step 2
   // (handled above in drag and drop section)
@@ -268,13 +282,13 @@ const FormPage = () => {
               <div className="form-container">
                 <div className="form-step-container">
                   <div className="form-step-image">
-                    <img src={step2Image} alt="step1" />
+                    <img src={step2Image} alt="step2" />
                   </div>
                   <div className="form-step-details">
                     <h3>Provide your Experience</h3>
                     <p>
-                      Choose how you'd like to provide your experience. You can
-                      upload your resume or manually input your experience.
+                      Choose how you'd like to provide your experience. <br />
+                      You can upload your resume or can input your experience.
                     </p>
                   </div>
                 </div>
@@ -322,27 +336,64 @@ const FormPage = () => {
                     <span className="text">or</span>
                     <span className="line"></span>
                   </div>
-                  <h3>Manually Enter Experience</h3>
+                  <h3>Manually Enter/Review Experience</h3>
                   <div className="form-step2-experience-textarea">
                     <div className="form-step2-experience-textarea-container">
+                      {/* Skills & Technologies */}
                       <div>
-                        <label>Tell your Skills</label>
+                        <label>
+                          Skills & Technologies{" "}
+                          <span style={{ color: "red" }}>(Mandatory)</span>
+                        </label>
                         <textarea
-                          name=""
-                          id=""
+                          name="skills"
+                          value={skills}
+                          onChange={(e) => setSkills(e.target.value)}
                           cols="30"
                           rows="10"
-                          placeholder="Example: Python, React, MongoDB, AWS, SQL, Team Leadership, Communication, Problem-Solving..."
+                          placeholder="Enter your skills, separated by commas or new lines. Example:
+Python,
+React (Hooks, Redux),
+Node.js (Express),
+SQL,
+Cloud (AWS/Azure),
+Agile Methodology,
+Problem Solving"
+                          required
                         ></textarea>
                       </div>
+                      {/* Project details */}
                       <div>
-                        <label>Tell your Work/Project History</label>
+                        <label>
+                          Project Details{" "}
+                          <span style={{ color: "gray" }}>(Optional)</span>
+                        </label>
                         <textarea
-                          name=""
-                          id=""
+                          name="projects"
+                          value={projects}
+                          onChange={(e) => {
+                            setProjects(e.target.value);
+                          }}
                           cols="50"
                           rows="10"
-                          placeholder="Start with your most recent role. Describe your main responsibilities and what you achieved (e.g., 'Implemented X which resulted in Y'). Include any significant personal projects."
+                          placeholder="Include any significant personal or group projects, along with technologies used."
+                        ></textarea>
+                      </div>
+                      {/* Work Experience details */}
+                      <div>
+                        <label>
+                          Work Experience{" "}
+                          <span style={{ color: "gray" }}>(Optional)</span>
+                        </label>
+                        <textarea
+                          name="workExperience"
+                          value={workExperience}
+                          onChange={(e) => {
+                            setWorkExperience(e.target.value);
+                          }}
+                          cols="50"
+                          rows="10"
+                          placeholder="Start with your most recent role. Describe your main responsibilities and achievements."
                         ></textarea>
                       </div>
                     </div>
@@ -373,8 +424,9 @@ const FormPage = () => {
                   <div className="form-step-details">
                     <h3>Review & Submit</h3>
                     <p>
-                      Please review your information below and submit to receive
-                      your personalized career roadmap.
+                      Please confirm your information below. <br />This final data
+                      will be sent to the AI to generate your personalized
+                      career roadmap.
                     </p>
                   </div>
                 </div>
@@ -382,24 +434,35 @@ const FormPage = () => {
                   <h5>Summary of your Information</h5>
                   <div className="form-step3-review-details">
                     <p>
-                      <strong>Current Status:</strong> Student
+                      <strong>Current Status:</strong> {currentStatus}
                     </p>
                     <p>
-                      <strong>Target Path:</strong> Full Stack Developer
+                      <strong>Target Path:</strong>{" "}
+                      {targetGroup
+                        .replace(/([A-Z])/g, " $1")
+                        .replace(/^./, (str) => str.toUpperCase())}
                     </p>
                     <p>
-                      <strong>Years of Experience:</strong> 2 years
+                      <strong>Years of Experience:</strong> {yearsOfExperience}{" "}
+                      {yearsOfExperience === 1 ? "year" : "years"}
                     </p>
+                    <hr style={{ margin: "10px 0" }} />
                     <p>
-                      <strong>Technical Skills:</strong> Python, React, Node.js
+                      <strong>SKILLS:</strong>
                     </p>
+                    <pre className="review-pre-block">{skills}</pre>
+
                     <p>
-                      <strong>Soft Skills:</strong> Teamwork, Communication,
+                      <strong>WORK EXPERIENCE:</strong>
                     </p>
+                    <pre className="review-pre-block">
+                      {workExperience || "N/A"}
+                    </pre>
+
                     <p>
-                      <strong>Work/Project History:</strong> Intern at XYZ Corp,
-                      Developed a personal project on...
+                      <strong>PROJECT DETAILS:</strong>
                     </p>
+                    <pre className="review-pre-block">{projects || "N/A"}</pre>
                   </div>
                   {/* navigate to Reco Page */}
                   <div className="form-submission-btn">

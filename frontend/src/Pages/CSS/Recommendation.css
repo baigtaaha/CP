@@ -1,0 +1,223 @@
+.recommendation h1 {
+  color: white;
+  text-align: center;
+}
+/* ==== Progress Bar Section ==== */
+.recommendation-progress-tracker {
+  width: 80%;
+  margin: 0 auto;
+  background: #1b1f2f;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.recommendation-progress-tracker p{
+  margin: 0;
+  color: white;
+  font-weight: 700;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.progress-info h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.progress-info p {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background-color: #2a2f44;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #5561cc, #673ab7);
+  width: 0%;
+  transition: width 0.5s ease-in-out;
+  border-radius: 6px;
+}
+
+.dashboard-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+/* ==== Left: Roadmap Section ==== */
+.roadmap-section {
+  width: 60%;
+  position: relative;
+  padding-right: 40px;
+}
+
+.roadmap-section h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.roadmap-container {
+  display: flex;
+  position: relative;
+}
+
+.steps-container {
+  flex: 1;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #777;
+  margin-right: 20px;
+  flex-shrink: 0;
+  transition: all 0.4s ease;
+}
+
+.circle.completed {
+  background-color: #5561cc;
+  border-color: #5561cc;
+}
+
+.circle.current {
+  border-color: #673ab7;
+  background-color: transparent;
+}
+
+.circle.pending {
+  border-color: #555;
+  background-color: transparent;
+  opacity: 0.6;
+}
+
+.step-details h4 {
+  color: #ffffff;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.step-details p {
+  margin: 5px 0 0;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.mark-complete-btn {
+  position: absolute;
+  left: 0;
+  bottom: -30px;
+  transform: translateX(60px);
+  background: linear-gradient(to right, #5561cc, #673ab7);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.mark-complete-btn:hover {
+  transform: translateX(60px) scale(1.05);
+}
+
+/* ==== Right: Projects and Courses ==== */
+.side-section {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.projects h3,
+.courses h3 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: #141a2a;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  position: relative;
+  color: white;
+  box-shadow: 0 0 10px rgba(0, 188, 212, 0.1);
+  transition: transform 0.3s ease, border-left-color 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card.completed {
+  border-left: 5px solid #5561cc;
+}
+
+.card.pending {
+  border-left: 5px solid #555;
+}
+
+.status-label {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #5561cc;
+  color: white;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.btn-small {
+  background: #673ab7;
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-small:hover {
+  background: #343c80;
+}
+
+.course-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #5561cc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.course-link:hover {
+  text-decoration: underline;
+}

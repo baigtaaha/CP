@@ -9,6 +9,7 @@ import FormPage from "./Pages/FormPage";
 import Features from "./Pages/Features";
 import About from "./Pages/About";
 import ContactUs from "./Pages/ContactUs";
+import Recommendation from "./Pages/Recommendation";
 import Footer from "./Components/Footer/Footer";
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
           <Route path="/features" element={<Features />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<ContactUs />} />
+          <Route path="/recommendation" element={<Recommendation />} />
         </Routes>
         <Footer />
       </BrowserRouter>
