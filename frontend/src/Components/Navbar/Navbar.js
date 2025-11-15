@@ -1,14 +1,16 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import "./Navbar.css";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { AppContext } from "../../Context/AppContext";
 
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
+  const { setToken } = useContext(AppContext);
 
   const navigate = useNavigate();
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    setToken("");
     navigate("/");
     toast.success("Logout successfully", {
       theme: "dark",
@@ -80,9 +82,18 @@ const Navbar = () => {
           </Link>
         </div>
       ) : (
-        <div className="navbar-logout">
-          <button onClick={handleLogout}>Logout</button>
-        </div>
+        <>
+          <div className="navbar-user">
+            <div className="navbar-progress">
+              <Link to="/recommendation">
+                <button>Progress</button>
+              </Link>
+            </div>
+            <div className="navbar-logout">
+              <button onClick={handleLogout}>Logout</button>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );

@@ -63,16 +63,9 @@ app.get("/", (_, res) => {
 });
 
 import userRouter from "./routes/users.route.js";
-<<<<<<< HEAD
-// import dataRouter from "./routes/data.route.js";
-// user route
-app.use("/api/v1/users", userRouter);
-// app.use("/api/v1/data", dataRouter);
-=======
 import responseRouter from "./routes/response.routes.js";
 // user route
 app.use("/api/v1/users", userRouter);
 app.use("/api/v1/data", responseRouter);
->>>>>>> e6969fdcaef8a53da29f7d4852fc80c4b291b88c
 
 export { app };

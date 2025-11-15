@@ -1,37 +1,34 @@
-import React, { useContext, useState, useEffect, useNavigate} from "react";
+import React, { useContext, useState} from "react";
 import "./CSS/Register.css";
 import { AppContext } from "../Context/AppContext";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const skills = null
-  const { token, setToken, backendURL } = useContext(AppContext);
-
+  const skills = null;
+  const { setToken, backendURL } = useContext(AppContext);
   const navigate = useNavigate();
 
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      console.log("Backend URL:", backendURL);
       const response = await axios.post(backendURL + "/api/v1/users/register", {
         fullName,
         username,
         email,
         password,
-        skills
+        skills,
       });
-      console.log(response.data);
       if (response.data.success) {
         setToken(response.data.token);
         localStorage.setItem("token", response.data.token);
         toast.success("Account Created Successfully");
-        // Redirect to home Page
-        navigate("/");
+        navigate("/")
       } else {
         toast.error(response.data.errors);
       }
@@ -41,12 +38,8 @@ const Register = () => {
     }
   };
 
-  useEffect(() => {
-    if (token) {
-      // Redirect to home Page
-      window.location.href = "/";
-    }
-  }, [token]);
+ 
+
   return (
     <div className="register">
       <h1>Create your Account</h1>

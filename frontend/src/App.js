@@ -16,7 +16,7 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <ToastContainer />
+        <ToastContainer theme="dark"/>
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />

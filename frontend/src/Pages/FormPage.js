@@ -1,15 +1,18 @@
 import React from "react";
 import "./CSS/FormPage.css";
-import { useState, useRef } from "react";
+import { useState, useRef, useContext } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import { toast } from "react-toastify";
 import { CircleLoader } from "react-spinners";
+import { AppContext } from "../Context/AppContext";
+import axios from "axios";
 import pdf_icon from "../Components/Assests/pdf.png";
 import step1Image from "../Components/Assests/step1.png";
 import step2Image from "../Components/Assests/step2.png";
 import step3Image from "../Components/Assests/step3.png";
 
 const FormPage = () => {
+  const { backendURL,token } = useContext(AppContext);
   // state management
   const [currentStep, setcurrentStep] = useState(1);
   const [currentStepName, setcurrentStepName] = useState("Context & Goal");
@@ -23,13 +26,16 @@ const FormPage = () => {
   const [skills, setSkills] = useState("");
   const [workExperience, setWorkExperience] = useState("");
   const [projects, setProjects] = useState("");
-  // const [isParsing, setIsParsing] = useState(false); // New: Loader state
-  // const [parseError, setParseError] = useState("");
+  const [loading, setLoading] = useState(false); // for loader spinner
 
   // drag and drop states and handlers
   const [dragActive, setDragActive] = useState(false);
-  const [uploadStatus, setUploadStatus] = useState("idle");
+  const [uploadStatus, setUploadStatus] = useState("");
   const [uploadedFile, setUploadedFile] = useState(null);
+
+  //login or register checking states
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
 
   const handleDrag = (e) => {
     e.preventDefault();
@@ -39,35 +45,21 @@ const FormPage = () => {
 
   const handleDrop = (e) => {
     e.preventDefault();
-    e.stopPropagation();
+    const file = e.dataTransfer.files[0];
     setDragActive(false);
-    const files = e.dataTransfer.files;
-    if (files && files[0]) {
-      console.log("Dropped file:", files[0]);
-      // api call for parsing
+    if (file) {
+      setUploadedFile(file);
+      handleResumeParsing(file);
     }
   };
 
+
   const handleBrowse = (e) => {
     const file = e.target.files[0];
-    if (!file) return;
-
-    if (file.type !== "application/pdf") {
-      toast.error("Only PDF files are allowed");
-      setUploadStatus("error");
-      return;
+    if (file) {
+      setUploadedFile(file);
+      handleResumeParsing(file);
     }
-
-    setUploadStatus("pending");
-    setUploadedFile(file);
-
-    // Simulate upload delay
-    setTimeout(() => {
-      setUploadStatus("success");
-      toast.success("Resume uploaded successfully", {
-        theme: "dark",
-      });
-    }, 1500);
   };
 
   // scroll to top of the page function
@@ -89,7 +81,12 @@ const FormPage = () => {
         autoClose: 2000,
         theme: "dark",
       });
-    } else {
+    }    
+    else {
+      if (!token) {
+        setShowLoginModal(true); // opens alertbox if not loggedin
+        return;
+      }
       setcurrentStep(2);
       setcurrentStepName("Provide your Experience");
       scrollToTop();
@@ -133,10 +130,93 @@ const FormPage = () => {
   };
   const nodeRef = useRef(null);
 
-  // states of forms step 2
-  // (handled above in drag and drop section)
+  // resume parsing API call
+  const handleResumeParsing = async (file) => {
+    try {
+      setLoading(true);
+      setUploadStatus("pending");
 
-  // states of forms step 3
+      const formData = new FormData();
+      formData.append("resume", file);
+
+      const token = localStorage.getItem("token");
+
+      const response = await axios.post(
+        backendURL + "/api/v1/data/resume",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setLoading(false);
+      setUploadStatus("success");
+
+      const resumeData = response.data.data;
+
+      // Resume NOT parsed properly
+      if (
+        !resumeData ||
+        (!resumeData.skills &&
+          !resumeData.projects &&
+          !resumeData.work_experience)
+      ) {
+        toast.error("Could not parse resume. Please fill details manually.");
+        return;
+      }
+
+      // Auto-fill fields
+      setSkills(resumeData.skills ? resumeData.skills.join(", ") : "");
+      setProjects(
+        resumeData.projects
+          ? Array.isArray(resumeData.projects)
+            ? resumeData.projects
+                .map((proj) => {
+                  if (typeof proj === "string") return proj;
+
+                  return `${proj.title}\nTech: ${proj.technologies}\nDetails: ${proj.description}\n`;
+                })
+                .join("\n")
+            : resumeData.projects
+          : ""
+      );
+
+      setWorkExperience(
+        resumeData.work_experience
+          ? Array.isArray(resumeData.work_experience)
+            ? resumeData.work_experience
+                .map((exp) => {
+                  // If AI returned plain strings
+                  if (typeof exp === "string") return exp;
+
+                  return `${exp.role || "Role Not Specified"}\nCompany: ${
+                    exp.company || "N/A"
+                  }\nDuration: ${exp.duration || "N/A"}\nDetails: ${
+                    exp.description || "N/A"
+                  }\n`;
+                })
+                .join("\n")
+            : resumeData.work_experience
+          : ""
+      );
+
+      toast.success("Resume parsed successfully!");
+      // Smooth scroll to form textarea section
+      setTimeout(() => {
+        document
+          .getElementById("resume-textarea-section")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 300);
+    } catch (err) {
+      setLoading(false);
+      setUploadStatus("");
+      console.error(err);
+      toast.error("Resume parsing failed. Please try again.");
+    }
+  };
 
   return (
     <div className="form-page">
@@ -266,6 +346,40 @@ const FormPage = () => {
                     </div>
                   </div>
                   <div className="form-submission-btn">
+                    {showLoginModal && (
+                      <div className="login-alert-overlay">
+                        <div className="login-alert-box">
+                          <h3>You are not logged in</h3>
+                          <p>Please login or register to continue.</p>
+
+                          <div className="login-alert-buttons">
+                            <button
+                              onClick={() => (window.location.href = "/login")}
+                              className="login-btn"
+                            >
+                              Login
+                            </button>
+
+                            <button
+                              onClick={() =>
+                                (window.location.href = "/register")
+                              }
+                              className="register-btn"
+                            >
+                              Register
+                            </button>
+                          </div>
+
+                          <button
+                            className="close-alert"
+                            onClick={() => setShowLoginModal(false)}
+                          >
+                            Close
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
                     <button
                       onClick={handleStepChangeTo2}
                       className="continue-btn"
@@ -322,13 +436,30 @@ const FormPage = () => {
                     {uploadStatus === "pending" && (
                       <p className="upload-status">Uploading...</p>
                     )}
-                    {uploadStatus === "success" && uploadedFile && (
+                    {uploadStatus === "success" && uploadedFile && !loading && (
                       <>
                         <p className="upload-status">
-                          Uploaded: {uploadedFile.name}
+                          Uploaded: <b>{uploadedFile.name}</b>
                         </p>
-                        <p>Size: {(uploadedFile.size / 1024).toFixed(2)} KB</p>
+                        <p>
+                          Size:{" "}
+                          <b>{(uploadedFile.size / 1024).toFixed(2)} KB</b>
+                        </p>
                       </>
+                    )}
+                    {loading && (
+                      <div className="fullscreen-loader">
+                        <CircleLoader size={90} />
+                        <p
+                          style={{
+                            marginTop: "15px",
+                            fontSize: "18px",
+                            color: "black",
+                          }}
+                        >
+                          Parsing your resume… Please wait
+                        </p>
+                      </div>
                     )}
                   </div>
                   <div className="divider">
@@ -337,7 +468,10 @@ const FormPage = () => {
                     <span className="line"></span>
                   </div>
                   <h3>Manually Enter/Review Experience</h3>
-                  <div className="form-step2-experience-textarea">
+                  <div
+                    id="resume-textarea-section"
+                    className="form-step2-experience-textarea"
+                  >
                     <div className="form-step2-experience-textarea-container">
                       {/* Skills & Technologies */}
                       <div>
@@ -424,9 +558,9 @@ Problem Solving"
                   <div className="form-step-details">
                     <h3>Review & Submit</h3>
                     <p>
-                      Please confirm your information below. <br />This final data
-                      will be sent to the AI to generate your personalized
-                      career roadmap.
+                      Please confirm your information below. <br />
+                      This final data will be sent to the AI to generate your
+                      personalized career roadmap.
                     </p>
                   </div>
                 </div>

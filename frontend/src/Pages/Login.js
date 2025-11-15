@@ -1,13 +1,15 @@
-import React, { useContext, useState, useEffect } from "react";
+import React, { useContext, useState } from "react";
 import "./CSS/Login.css";
 import { AppContext } from "../Context/AppContext";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const { token, setToken, backendURL } = useContext(AppContext);
+  const { setToken, backendURL } = useContext(AppContext);
+  const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -16,12 +18,12 @@ const Login = () => {
         username,
         password,
       });
-      console.log(response.data);
       if (response.data.success) {
         const newToken = response.data.data.accessToken;
         setToken(newToken);
         localStorage.setItem("token", newToken);
         toast.success("Logged In Successfully");
+        navigate("/");
       } else {
         toast.error(response.data.errors);
       }
@@ -30,13 +32,6 @@ const Login = () => {
       toast.error(error.message);
     }
   };
-
-  useEffect(() => {
-    if (token) {
-      // Redirect to home page
-      window.location.href = "/";
-    }
-  }, [token]);
 
   return (
     <div className="login">

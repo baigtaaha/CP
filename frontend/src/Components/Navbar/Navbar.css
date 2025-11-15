@@ -67,6 +67,19 @@
   background-color: #4752c4;
 }
 
+.navbar-progress button{
+  background: none;
+  border: none;
+  outline: none;
+  color: #7c7e88;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.navbar-progress button:hover{
+  background-color: #1f2937;
+}
 .navbar-logout button {
   background-color: #5865d6;
   border: none;

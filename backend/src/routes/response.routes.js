@@ -8,10 +8,8 @@ import {
 
 const router = Router();
 
-router
-  .route("/resume")
-  .post(upload.single("resume"), verifyJWT, fetchResumeData);
+router.route("/resume").post(upload.single("resume"), fetchResumeData);
 
-router.route("/recommend").post(upload.none(), verifyJWT, recommendation);
+router.route("/recommend").post(upload.none(), recommendation);
 
 export default router;
