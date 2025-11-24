@@ -1,10 +1,10 @@
-import React from "react";
 import "./CSS/FormPage.css";
 import { useState, useRef, useContext } from "react";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import { toast } from "react-toastify";
-import { CircleLoader } from "react-spinners";
+import { CircleLoader, HashLoader } from "react-spinners";
 import { AppContext } from "../Context/AppContext";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import pdf_icon from "../Components/Assests/pdf.png";
 import step1Image from "../Components/Assests/step1.png";
@@ -12,7 +12,9 @@ import step2Image from "../Components/Assests/step2.png";
 import step3Image from "../Components/Assests/step3.png";
 
 const FormPage = () => {
-  const { backendURL,token } = useContext(AppContext);
+  const { backendURL, token } = useContext(AppContext);
+  const navigate = useNavigate();
+
   // state management
   const [currentStep, setcurrentStep] = useState(1);
   const [currentStepName, setcurrentStepName] = useState("Context & Goal");
@@ -26,7 +28,8 @@ const FormPage = () => {
   const [skills, setSkills] = useState("");
   const [workExperience, setWorkExperience] = useState("");
   const [projects, setProjects] = useState("");
-  const [loading, setLoading] = useState(false); // for loader spinner
+  const [loading, setLoading] = useState(false); // for loader spinner in spinner
+  const [loadingRecommendation, setLoadingRecommendation] = useState(false); // spinner for recommendation generation
 
   // drag and drop states and handlers
   const [dragActive, setDragActive] = useState(false);
@@ -35,7 +38,6 @@ const FormPage = () => {
 
   //login or register checking states
   const [showLoginModal, setShowLoginModal] = useState(false);
-
 
   const handleDrag = (e) => {
     e.preventDefault();
@@ -52,7 +54,6 @@ const FormPage = () => {
       handleResumeParsing(file);
     }
   };
-
 
   const handleBrowse = (e) => {
     const file = e.target.files[0];
@@ -81,8 +82,7 @@ const FormPage = () => {
         autoClose: 2000,
         theme: "dark",
       });
-    }    
-    else {
+    } else {
       if (!token) {
         setShowLoginModal(true); // opens alertbox if not loggedin
         return;
@@ -100,6 +100,7 @@ const FormPage = () => {
 
   // handle step change from 2 to 3
   const handleStepChangeTo3 = () => {
+    // checking for empty fields
     if (!skills || skills.trim().length < 5) {
       toast.error("Skills field is mandatory and must contain some text.", {
         autoClose: 3000,
@@ -215,6 +216,46 @@ const FormPage = () => {
       setUploadStatus("");
       console.error(err);
       toast.error("Resume parsing failed. Please try again.");
+    }
+  };
+
+  // handle final submission
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const token = localStorage.getItem("token");
+    const payload = {
+      currentStatus,
+      targetGroup,
+      yearsOfExperience,
+      skills,
+      projects,
+      workExperience,
+    };
+    setLoadingRecommendation(true);
+    try {
+      const response = await axios.post(
+        backendURL + "/api/v1/data/submit-details",
+        payload,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          withCredentials: true,
+        }
+      );
+
+      if (response.data.status) {
+        toast.success("Recommendation Generated");
+        navigate("/recommendation");
+      } else {
+        toast.error("Heavy traffic! Please try again later");
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message);
+    } finally {
+      setLoadingRecommendation(false);
     }
   };
 
@@ -449,7 +490,7 @@ const FormPage = () => {
                     )}
                     {loading && (
                       <div className="fullscreen-loader">
-                        <CircleLoader size={90} />
+                        <CircleLoader size={100} />
                         <p
                           style={{
                             marginTop: "15px",
@@ -603,8 +644,24 @@ Problem Solving"
                     <button onClick={handleStepBackTo2} className="back-btn">
                       Back
                     </button>
-                    <button className="continue-btn">Submit</button>
+                    <button className="continue-btn" onClick={handleSubmit}>
+                      Submit
+                    </button>
                   </div>
+                  {loadingRecommendation && (
+                    <div className="fullscreen-loader">
+                      <HashLoader size={100} />
+                      <p
+                        style={{
+                          marginTop: "15px",
+                          fontSize: "18px",
+                          color: "black",
+                        }}
+                      >
+                        Generating your Recommendations… Please wait
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

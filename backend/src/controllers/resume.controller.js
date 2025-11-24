@@ -99,11 +99,5 @@ const fetchResumeData = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, "Resume parsed successfully", aiResult));
 });
 
-// Dummy Recommendation
-const recommendation = asyncHandler(async (req, res) => {
-  return res
-    .status(200)
-    .json(new ApiResponse(200, "Recommendation endpoint active"));
-});
 
-export { fetchResumeData, recommendation };
+export { fetchResumeData };

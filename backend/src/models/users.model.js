@@ -3,7 +3,6 @@ import { Schema } from "mongoose";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
-// version 2: resume
 const userSchema = new Schema({
   fullName: {
     type: String,
