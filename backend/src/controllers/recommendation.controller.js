@@ -54,7 +54,7 @@ export const saveUserDetails = async (req, res) => {
             },
             {
             "title": "Project Title (e.g., Task Manager App)",
-            "tech": "Key technologies (e.g., Node.js | Express | MongoDB)"
+            "tech": "Key technologies (e.g., Node.js, Express, MongoDB)"
             }
         ],
         "courses": [
@@ -110,5 +110,4 @@ export const saveUserDetails = async (req, res) => {
       console.error("AI Generation Error:", error);
     }
   }
-  
 };

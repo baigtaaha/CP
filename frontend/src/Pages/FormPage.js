@@ -344,27 +344,27 @@ const FormPage = () => {
                       <option value="" disabled selected>
                         Select your target path
                       </option>
-                      <option value="fullStackDeveloper">
+                      <option value="Full Stack Developer">
                         Full Stack Developer
                       </option>
-                      <option value="dataScientist">Data Scientist</option>
-                      <option value="frontEndDeveloper">
+                      <option value="Data Scientist">Data Scientist</option>
+                      <option value="Frontend Developer">
                         Frontend Developer
                       </option>
-                      <option value="backEndDeveloper">
+                      <option value="Backend Developer">
                         Backend Developer
                       </option>
-                      <option value="mobileAppDeveloper">
+                      <option value="Mobile App Developer">
                         Mobile App Developer
                       </option>
-                      <option value="gameDeveloper">Game Developer</option>
-                      <option value="devOps">
+                      <option value="Game Developer">Game Developer</option>
+                      <option value="DevOps / Site Reliability Engineering">
                         DevOps / Site Reliability Engineering
                       </option>
-                      <option value="cloudEngineer">Cloud Engineer</option>
-                      <option value="ux/uiDesigner">UX/UI Designer</option>
-                      <option value="productManager">Product Manager</option>
-                      <option value="softwareTesting">Software Testing</option>
+                      <option value="Cloud Engineer">Cloud Engineer</option>
+                      <option value="UX/UI Designer">UX/UI Designer</option>
+                      <option value="Product Manager">Product Manager</option>
+                      <option value="Software Testing">Software Testing</option>
                     </select>
                   </div>
 

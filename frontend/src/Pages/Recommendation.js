@@ -14,6 +14,7 @@ const Recommendation = () => {
   const [steps, setSteps] = useState([]);
   const [projects, setProjects] = useState([]);
   const [courses, setCourses] = useState([]);
+  const [targetGroup, setTargetGroup] = useState("");
 
   // for loader spinner
   const [loading, setLoading] = useState(false);
@@ -39,6 +40,7 @@ const Recommendation = () => {
       );
 
       if (response.data.status === "success") {
+        setTargetGroup(response.data.targetGroup);
         const roadmap = response.data.data.roadmap;
 
         const firstIncomplete = roadmap.findIndex((step) => !step.completed);
@@ -113,14 +115,6 @@ const Recommendation = () => {
   const handleComplete = async () => {
     const nextIndex = steps.findIndex((s) => s.status === "current");
     if (nextIndex === -1) return;
-
-    // const updatedSteps = steps.map((step, i) => {
-    //   if (i === nextIndex) return { ...step, status: "completed" };
-    //   if (i === nextIndex + 1) return { ...step, status: "current" };
-    //   return step;
-    // });
-
-    // setSteps(updatedSteps);
     try {
       await updateStepStatus(nextIndex);
       toast.success("Step marked as complete!");
@@ -132,11 +126,6 @@ const Recommendation = () => {
   };
 
   const handleCompleteProject = async (index) => {
-    // const updatedProjects = projects.map((project, i) =>
-    //   i === index ? { ...project, status: "completed" } : project
-    // );
-    // setProjects(updatedProjects);
-
     try {
       await updateProjectStatus(index);
       toast.success("Project marked as complete!");
@@ -167,7 +156,7 @@ const Recommendation = () => {
         <h1>Recommendations</h1>
         {/* Progress Bar Section */}
         <div className="recommendation-progress-tracker">
-          <p>Target Group</p>
+          <p>{targetGroup}</p>
           <div className="progress-info">
             <h3>{progress}% Completed</h3>
             <p>
@@ -203,7 +192,7 @@ const Recommendation = () => {
             </div>
           </div>
 
-          {/* Right Side - Projects & Courses */}
+          {/* Right Side - Projects*/}
           <div className="side-section">
             <div className="projects">
               <h3>Projects</h3>
@@ -224,25 +213,27 @@ const Recommendation = () => {
                 </div>
               ))}
             </div>
-
-            <div className="courses">
-              <h3>Courses</h3>
-              {courses.map((course, i) => (
-                <div key={i} className="card">
-                  <h4>{course.title}</h4>
-                  {course.link && (
-                    <a
-                      href={course.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="course-link"
-                    >
-                      Go to Course →
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
+          </div>
+        </div>
+        <div className="courses">
+          <h3>Courses</h3>
+          <div className="course-container">
+            {courses.map((course, i) => (
+              <div key={i} className="card">
+                <h4>{course.title}</h4>
+                <p>{course.source}</p>
+                {course.link && (
+                  <a
+                    href={course.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="course-link"
+                  >
+                    Go to Course →
+                  </a>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </div>

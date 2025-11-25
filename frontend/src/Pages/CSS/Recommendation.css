@@ -1,8 +1,8 @@
 .recommendation h1 {
   color: white;
-  text-align: center;
+  padding-left: 40px;
 }
-/* ==== Progress Bar Section ==== */
+/* Progress Bar Section */
 .recommendation-progress-tracker {
   width: 80%;
   margin: 0 auto;
@@ -11,7 +11,7 @@
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
-.recommendation-progress-tracker p{
+.recommendation-progress-tracker p {
   margin: 0;
   color: white;
   font-weight: 700;
@@ -60,7 +60,7 @@
   gap: 20px;
 }
 
-/* ==== Left: Roadmap Section ==== */
+/* Left: Roadmap Section */
 .roadmap-section {
   width: 60%;
   position: relative;
@@ -147,7 +147,7 @@
   transform: translateX(60px) scale(1.05);
 }
 
-/* ==== Right: Projects and Courses ==== */
+/* Right: Projects */
 .side-section {
   width: 40%;
   display: flex;
@@ -168,7 +168,7 @@
   margin-bottom: 15px;
   position: relative;
   color: white;
-  box-shadow: 0 0 10px rgba(0, 188, 212, 0.1);
+  box-shadow: 0 0 10px rgba(1, 185, 209, 0.14);
   transition: transform 0.3s ease, border-left-color 0.4s ease;
 }
 
@@ -178,10 +178,12 @@
 
 .card.completed {
   border-left: 5px solid #5561cc;
+  margin-bottom: 15px;
 }
 
 .card.pending {
   border-left: 5px solid #555;
+  margin-bottom: 15px;
 }
 
 .status-label {
@@ -210,6 +212,17 @@
   background: #343c80;
 }
 
+/* Course */
+.courses {
+  padding: 0px 40px 0 40px;
+}
+.course-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 10px;
+}
+
 .course-link {
   display: inline-block;
   margin-top: 10px;
@@ -229,10 +242,70 @@
   left: 0;
   height: 100vh;
   width: 100vw;
-  background: rgba(255,255,255,0.88);
+  background: rgba(255, 255, 255, 0.88);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   z-index: 9999;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 800px) {
+  .recommendation p {
+    font-size: 0.7rem;
+  }
+  .recommendation h4 {
+    font-size: 0.85rem;
+  }
+  .roadmap-section h2 {
+    font-size: 1.5rem;
+  }
+  .course-link {
+    font-size: 0.8rem;
+  }
+  .roadmap-section {
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 550px) {
+  .recommendation h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  .recommendation p {
+    font-size: 0.75rem;
+  }
+  .recommendation h4 {
+    font-size: 0.9rem;
+  }
+  .progress-info h3 {
+    font-size: 1rem;
+  }
+  .dashboard-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .roadmap-section,
+  .side-section {
+    width: 100%;
+    padding: 0;
+  }
+  .mark-complete-btn {
+    transform: translateX(0);
+    left: auto;
+    right: 0;
+    bottom: -40px;
+  }
+  .courses {
+    padding: 0 20px;
+  }
+  .course-container {
+    display: flex;
+    flex-direction: column;
+  }
+  .course-link {
+    font-size: 0.9rem;
+  }
 }
