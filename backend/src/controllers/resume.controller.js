@@ -1,8 +1,7 @@
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import asyncHandler from "../utils/asyncHandler.js";
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { GoogleAIFileManager } from "@google/generative-ai/server";
+import { GoogleGenAI } from "@google/genai";
 import * as fs from "fs/promises";
 
 const geminiApiCall = async (filePath) => {
@@ -12,21 +11,19 @@ const geminiApiCall = async (filePath) => {
     throw new ApiError(500, "Gemini API key missing");
   }
 
-  const genAI = new GoogleGenerativeAI(apiKey);
-  const fileManager = new GoogleAIFileManager(apiKey);
-
+  const ai = new GoogleGenAI({ apiKey });
   let uploadedFile;
 
   try {
     // Uploading PDF to Gemini
-    uploadedFile = await fileManager.uploadFile(filePath, {
-      mimeType: "application/pdf",
-      displayName: "resume.pdf",
+    uploadedFile = await ai.files.upload({
+      file: filePath,
+      config: { mimeType: "application/pdf", displayName: "resume.pdf" },
     });
 
-    console.log("Uploaded File:", uploadedFile.file.uri);
+    console.log("Uploaded File:", uploadedFile.uri);
 
-    // Build prompt for structured JSON extraction
+    // prompt for json extraction from pdf
     const prompt = `
       Extract the following from this resume:
       - skills (array)
@@ -40,29 +37,33 @@ const geminiApiCall = async (filePath) => {
         "work_experience": [...]
       }
 
-      If a section is missing → return null.
+      If a section is missing, return null.
     `;
 
     // Calling Gemini model
-    const model = genAI.getGenerativeModel({
+    const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
+      contents: [
+        {
+          role: "user",
+          parts: [
+            { text: prompt },
+            {
+              fileData: {
+                fileUri: uploadedFile.uri,
+                mimeType: uploadedFile.mimeType,
+              },
+            },
+          ],
+        },
+      ],
+      config: { responseMimeType: "application/json" },
     });
 
-    const result = await model.generateContent([
-      {
-        fileData: {
-          fileUri: uploadedFile.file.uri,
-          mimeType: uploadedFile.file.mimeType,
-        },
-      },
-      { text: prompt },
-    ]);
-
-    const textResponse = result.response.text();
-    console.log("AI JSON Response:", textResponse);
+    console.log("AI JSON Response:", response.text);
 
     // Cleaning & Parsing JSON safely
-    let cleaned = textResponse
+    let cleaned = response.text
       .replace(/```json/gi, "") // remove ```json
       .replace(/```/g, "") // remove ```
       .trim();
@@ -71,13 +72,13 @@ const geminiApiCall = async (filePath) => {
     try {
       jsonOutput = JSON.parse(cleaned);
     } catch (err) {
-      console.log("JSON PARSE ERROR:", cleaned);
-      throw new ApiError(500, "Gemini returned invalid JSON");
+      console.log("json parsing error", cleaned);
+      throw new ApiError(500, "API returned invalid JSON");
     }
     return jsonOutput;
   } catch (err) {
     console.error("Gemini Error:", err);
-    throw new ApiError(500, "Failed to process resume with Gemini");
+    throw new ApiError(500, "Failed to process resume with API");
   } finally {
     // Cleaningup local temp file
     try {
@@ -98,6 +99,5 @@ const fetchResumeData = asyncHandler(async (req, res) => {
     .status(200)
     .json(new ApiResponse(200, "Resume parsed successfully", aiResult));
 });
-
 
 export { fetchResumeData };
